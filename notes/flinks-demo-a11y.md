@@ -1,87 +1,90 @@
-# Flinks Demo Markup — Accessibility Analysis
+# Flinks Widget (iframe contents) — Accessibility Analysis
 
-> Source: three captures in `notes/flinks-demo-markup/` ("Enter your bank credentials",
-> "Answer the security question", "Bank verification"/account-selection), pulled from
-> Flinks' live demo Toolbox on 2026-11-26 by Benjie.
->
-> **Critical caveat first:** the three files are ~95% identical. They are the *host
-> wrapper page* (Flinks Toolbox), and the actual step UI — credentials form, security
-> question, account selection — lives inside a **cross-origin iframe**
-> (`toolbox-oauth-iframe.private.fin.ag/v2/...`). The only per-step difference in the
-> host markup is the header text (`data-step-state="current-text"`). So:
-> - Findings below cover the **wrapper code quality** and the **iframe embedding
->   patterns** — both directly relevant to how Fig would embed Flinks Connect.
-> - The a11y of the *contents* of the Flinks widget itself **cannot be assessed from
->   this markup**; it requires hands-on testing of the live flow (screen reader,
->   keyboard, zoom). That remains a to-do.
-> - Also note: Fig's real integration would embed the iframe in *Fig's* funnel, not
->   this Toolbox wrapper — but the iframe-embedding findings transfer.
+> Source: three captures in `notes/flinks-demo-markup/` from Flinks' live demo Toolbox,
+> 2026-11-26. Rewritten 2026-11-26 to scope the analysis to what **Flinks controls** —
+> the contents of the Flinks Connect iframe. Findings about the host/wrapper page were
+> removed as Fig-ownable surface; only the embedding contract items we must handle
+> ourselves are kept (short section at the end).
 
-## Findings (wrapper/host page)
+## Scope: who owns what
 
-### Major
+- **Inside the iframe = 100% Flinks' UI.** Confirmed by the integration model
+  (`notes/flinks-research.md`): Flinks Connect is a hosted flow; the consent screen,
+  institution selection, credential form, MFA/security-question screens, account
+  selector, and all in-widget error screens are Flinks-rendered. Fig cannot restyle or
+  remediate their internals — only Flinks can.
+- **Outside the iframe = 100% Fig-owned and remediable.** The explanation screen, the
+  embed markup, error/fallback paths, everything around the frame.
 
-1. **iframe has no `title`** (all three files). `<iframe id="iFrame" ...>` with no
-   `title` attribute. WCAG 4.1.2 / technique H64 — screen readers announce an untitled
-   frame ("frame"), giving users no idea they've entered a bank-connection flow. This
-   finding **transfers directly to Fig's integration**: embedding Flinks without a
-   title on the iframe is a defect we'd own in an audit.
-2. **Broken label associations in the identity form.** Every label has
-   `for="referenceNumber"` — including Date of Birth, Email, and Phone number, whose
-   inputs have ids `birthdate`, `email`, `phone`. Screen-reader users in that form hear
-   the wrong label or none. (Fig may not use this Toolbox form step, but it's Flinks'
-   own shipped code — a code-quality signal.)
-3. **No focus management on step transitions.** Steps are toggled with `d-none` in a
-   JS stepper; there is no focus target (no `tabindex="-1"` on step headings) to
-   suggest the JS moves focus into the newly shown step. Without it, screen-reader and
-   keyboard users are left with stale context after each transition. Unverifiable from
-   markup alone (needs `bundle.js`), but nothing in the DOM supports it.
+## What the captures actually show about the iframe contents
 
-### Moderate
+**The widget contents are not in the captured markup.** The three files are the host
+wrapper; the real step UI loads inside a cross-origin iframe
+(`toolbox-oauth-iframe.private.fin.ag/v2/...`), so its DOM is not inspectable from these
+captures. The three demo steps Benjie pulled — "Enter your bank credentials", "Answer
+the security question", "Bank verification" (account selection) — are precisely the
+screens that live *inside* the iframe.
 
-4. **Progress bar announces wrong/stale values.** `role="progressbar"` with
-   `aria-valuenow="0"` while the bar renders `width: 30%` on a "Step 3 / 4" page, no
-   label or `aria-valuetext`. The textual "Step 3 / 4" indicator isn't programmatically
-   linked to the bar.
-5. **Tooltip-only information.** The "?" badge ("This number is found in your welcome
-   letter") and the phone-hours tooltip are hover-dependent Bootstrap tooltips on
-   non-focusable elements — the info is unreachable by keyboard or reliably by screen
-   reader (WCAG keyboard/1.4.13 concerns).
-6. **No visible `h1` on the bank step.** The only `h1` ("Let's get started.") sits in a
-   hidden step; the active step renders nav `h2`s plus the iframe. Heading structure is
-   noisy (eyebrow text marked up as `h2`).
-7. **"Get started" is an `<a>` with a `disabled` attribute** — invalid HTML; `disabled`
-   does nothing on anchors, so the control can look/feel enabled when it isn't.
+**Consequence:** no WCAG conformance claim exists from Flinks (`flinks-research.md` §3),
+and the markup we have cannot settle the widget's interior accessibility either way.
+This is now strictly a **hands-on validation** item.
 
-### Minor / code-quality smells
+## Known structural risks for the iframe contents (to verify live)
 
-8. Empty/dead links: Terms & Conditions `href=""`, and the `disclaimerText` block is an
-   empty `<b></b>` + empty anchor — screen readers announce contextless links.
-9. "Powered by: Flinks" collapse toggle lacks `aria-expanded`/`aria-controls`.
-10. No skip-link / bypass mechanism on the wrapper.
-11. `type="number"` for the reference field (spin-button side effects) — nit.
+These are inherent to the embedded-widget pattern and the flow we observed — each is a
+test, not yet a finding:
 
-### Not-a11y finding worth keeping
+1. **Focus entry/exit across the frame boundary.** Keyboard and screen-reader users
+   must land inside the widget sensibly on step entry and return to Fig's flow on
+   completion/error. Cross-origin frames are a classic focus-handoff problem; also the
+   classic keyboard-trap risk.
+2. **Focus management *within* the widget's step transitions** (credentials → security
+   question → account selection). Like the wrapper's stepper (which had none), internal
+   transitions need focus moved to each new step's heading.
+3. **MFA/security-question screen** — the highest-friction screen: does it announce
+   errors accessibly, is the question programmatically associated with its answer field,
+   is there a perceivable timeout/limit before lockout (Benjie's edge case: repeated MFA
+   failure)?
+4. **In-widget error screens** (`INVALID_LOGIN`, `RETRY_LATER`, etc. — see
+   `flinks-research.md` §4): perceivable announcements, actionable recovery text,
+   keyboard-reachable options.
+5. **Account selection**: is it a real radio-group/fieldset semantics or click-handled
+   divs? Are account numbers read accessibly (not as one long digit string)?
+6. **Contrast and text sizing** under the `theme=light` configuration, and reflow at
+   200%/400% zoom and 320px width (the demo params include `desktopLayout=true` — the
+   mobile layout is a separate variant to check).
+7. **French localization** (`language=fr`) — a11y of the translated screens, since FR is
+   a Canadian requirement.
 
-12. The iframe URL carries PII in the `tag` query param (email, phone, birthdate).
-    URLs leak into logs/analytics — in production this should be passed via a
-    server-issued token, not the query string. (Demo config, but worth flagging as an
-    integration-review item.)
+## Validation plan (hands-on, against the live demo)
 
-## What this supports for the case study
+Run the demo flow with:
+- NVDA + Chrome/Firefox and VoiceOver + Safari (the two stacks that matter for Fig's
+  customers), keyboard-only pass for every step;
+- the widget's documented error states injected via the "Flinks Capital" test
+  institution (wrong password, MFA failure, FI maintenance);
+- zoom/reflow checks; FR locale pass.
 
-- Confirms the research finding that Flinks makes **no accessibility commitments** —
-  and now we have evidence of **avoidable defects in their own shipped wrapper code**
-  (untitled iframe, mislabeled form fields), not just an absence of claims.
-- Sharpens the strategy: Fig can't fix the widget's interior, but Fig **owns the
-  embedding contract** — title on the iframe, focus handoff into/out of the frame,
-  everything around it — plus vendor diligence escalation. This is concrete senior
-  front-end material.
-- Remaining validation: hands-on screen-reader/keyboard pass of the live widget
-  contents (inside the iframe), which this markup cannot settle.
+Deliverable from that pass: a short defect list to raise with Flinks as **vendor
+diligence** (their obligation to fix their UI), plus anything that forces a Fig-side
+mitigation (e.g., fallback path).
 
-## Verdict (host wrapper only, pending live widget test)
+## Fig-owned embedding contract (outside the iframe — kept for completeness)
 
-The wrapper would **not pass a WCAG 2.1 AA audit** as-is (untitled iframe + broken
-labels alone are failures). Treat the embedding contract and fallback path as
-Fig-owned accessibility surface; treat widget internals as a vendor-diligence item.
+Short checklist of what we control and must get right, regardless of Flinks' interior:
+
+- `title` attribute on the iframe describing the step ("Connect your bank account —
+  Flinks");
+- focus moved to the iframe container on step entry; focus returned to Fig's flow on
+  completion/cancellation;
+- visible heading + explanation before the frame (the "why" copy, layered disclosure);
+- no information conveyed by iframe content alone without a Fig-side equivalent;
+- the fallback path (Flinks failure/unsupported institution) fully accessible —
+  Fig-owned by definition.
+
+## Verdict
+
+Interior accessibility of the Flinks widget: **unverified, with known structural risks
+and zero vendor commitments on file**. Fig's own surface around the iframe: fully
+ownable and remediable — the embedding contract above plus the fallback path is the
+deliverable we control end-to-end.
