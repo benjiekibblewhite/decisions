@@ -1,75 +1,85 @@
-# Questions Not Yet Covered
+# Case-Study Questions: Coverage Audit
 
-> Assistant-generated gap review of `case-study.md` (2026-11-26), while Benjie is away.
-> Excludes the final recommendation stance and the AI Usage section, per his instruction.
-> These are prompts for Benjie to consider — not positions.
+> Assistant audit (2026-11-26): every question asked in `case-study.md`, checked against
+> what Benjie has actually thought about or answered so far. Excludes the final
+> recommendation (open by design) and the AI Usage section (per Benjie's instruction).
+> Status: ✅ covered · 🟡 thin/partial · ❌ not addressed.
 
-## 1. Data staleness between connection and funding *(the biggest uncovered one)*
+## 1. Recommendation
 
-The connection now happens *weeks* before booking. Cash-flow data is a snapshot; by
-final decision + funding (steps 8–9) the applicant's situation may have changed. Open
-questions: do we **refresh the data at booking** (Flinks has a documented Reconnect
-flow, and the changelog ships `resumeSelectedAccounts` for exactly this)? Is there a
-staleness threshold beyond which re-verification is required? This is a real state to
-design ("your connection has expired, we need to re-confirm") and a genuine risk to the
-*precision* argument — worth raising in CX or Success Criteria.
+- ❌ "Would you pursue the initiative? Why or why not?" — stance deliberately open.
+- 🟡 "What would you want to learn or validate before committing to a broader rollout?"
+  The substance exists but is scattered: shadow mode (now recorded as *first* validation,
+  `notes/decision-map.md` #4), funnel architecture as-built (`notes/execution-architecture.md`
+  validate list), fallback-path existence, data-retention claim (`notes/decision-map.md`
+  #1–2), Flinks a11y hands-on pass, Cash Flow Preview latency. Needs consolidation into
+  one answer — and the ordering (what *first*) is now clear.
 
-## 2. External development partners
+## 2. Customer Experience and Technical Tradeoffs
 
-The brief explicitly says internal teams **and external partners** will be involved, and
-section 3 asks how we'd coordinate with them. Not yet covered anywhere. Worth a position:
-how work gets partitioned, code review/security onboarding for external contributors,
-definition-of-done parity, who owns what after handover.
+- ✅ "How would you think about introducing bank connection earlier?" — trust asymmetry
+  + pre-step screen (`notes/cx-trust-cognitive.md`), relocation-not-addition framing.
+- 🟡 "What customer states and edge cases… loading, connection failure, delayed
+  responses or incomplete data?"
+  - Connection failure: ✅ strong (Flinks error codes → router-level recovery,
+    save-and-resume, no dead-ends).
+  - Loading/delayed: 🟡 research-level only (no documented Flinks latency SLA;
+    variable-latency Cash Flow Preview) — not yet in Benjie's own words.
+  - **Incomplete data: ❌ the weakest of their named examples.** Thin/new accounts,
+    sparse transaction history, partial coverage — never deeply addressed. Also adjacent:
+    **data staleness** (connection is weeks old by funding — does the data refresh at
+    booking via Flinks Reconnect?), which their question doesn't name but an interviewer
+    will.
+- ✅ "Balance a clear and accessible experience with collecting the required
+  information?" — the trust screen + COGA/persona material; this is the strongest-covered
+  question in the whole case.
 
-## 3. Account ownership / fraud check
+## 3. Execution Strategy
 
-Connecting a bank account early lets us verify the account actually **belongs to the
-applicant** (Flinks FieldMatch exists for exactly this — and their changelog keeps
-improving it). Mule/third-party accounts are a fraud vector. One line in the response —
-"we'd verify account-holder name match before the offer, which we *can't* do as cleanly
-today" — turns the move into a fraud win, not just a precision win.
+- 🟡 "What would you build or investigate first, and what would you defer?" — build-first
+  is ✅ (instrument → decouple dark → shadow plumbing → A/B → rollout,
+  `notes/execution-architecture.md` §5). **Defer: ❌ nothing named.** Natural candidates
+  already implied: custom-API direction (ruled out), Flinks white-labelling beyond
+  defaults, anything beyond Cash Flow Preview v1.
+- ✅ "How would you structure the front-end work so the team can test the change
+  safely?" — config-driven orchestration, flags, dark launch, kill switch, staged
+  rollout.
+- 🟡 "How would you coordinate with Product, Risk, Operations, Compliance, back-end
+  Engineering and external partners?" — the general mechanism is ✅ (decision map, equal
+  participant, surface information). By name:
+  - Product / Risk / Compliance: 🟡 covered via decision-map rows (thresholds, fallback,
+    retention, shadow-mode governance).
+  - **Operations: ❌ never mentioned.** Detractors explicitly cite "operational impacts";
+    support load, manual-review queues, agent tooling for the new flow are all unaddressed.
+  - Back-end Engineering: 🟡 only implicitly (server-side state contract, webhook HMAC,
+    analytics events).
+  - **External partners: ❌ never mentioned**, despite being called out in the scenario's
+    assumptions. Partitioning of work, review/onboarding, ownership after handover.
 
-## 4. Mobile vs desktop
+## 4. Success Criteria
 
-The Flinks demo runs `desktopLayout=true`; we have no position on the mobile journey
-(mobile browser, webview, future RN app given AsyncStorage came up). Mobile is where
-2FA friction is worst (bank app switching). At minimum: a sentence on how the step
-behaves on mobile and how we measure it separately.
+- ✅ "What front-end or customer journey metrics would you monitor?" — drop-off at the
+  bank-link step, end-to-end net conversion, Flinks error rates/uptime observed,
+  time-to-fund, FPD30, vintage curves (research-backed, `notes/cohort-measurement-research.md`).
+- ✅ "How would you tell whether the change is creating too much friction?" — conversion
+  drop worse than expected quality gain; localized to the bank-link step.
+- 🟡 "What signals would lead you to continue, adjust or stop?" — thresholds are
+  explicitly delegated to data/commercial stakeholders, and the staged guardrails exist
+  in research, but there is **no explicit signal→action articulation in Benjie's voice**
+  (e.g., "Flinks error rate > X for Y hours → config kill-switch back to current flow").
+  One crisp table would close this.
 
-## 5. French / Quebec
+## 5. Leadership and Alignment
 
-FR came up only in the a11y validation plan. But Quebec language obligations (Bill 96)
-plus the "limited market first" rollout choice interact: *which* market we pilot in
-changes the language and consent-copy requirements. Worth one line in Execution Strategy
-(the pilot market choice is itself a stakeholder question — see decision map #8's
-neighbourhood).
+- ✅ "Help the team make decisions when stakeholders have different priorities?" —
+  the dig-into-why practice + equal-participant position; well covered.
+- ✅ "CX depends on unresolved technical/policy decisions?" — decision map, AI
+  parallel-plans, make deferral visible, name who answers. Well covered.
 
-## 6. "Counter" offers
+## The short list to close
 
-The current prequal produces Approve / **Counter** / Decline. In the new flow the counter
-also becomes cash-flow-informed. We haven't thought about the counter-offer UX at all —
-it's arguably where precision pricing shows the customer the *benefit* of the data
-("because you connected, your rate improved"). A missed opportunity to make the friction
-feel worth it.
-
-## 7. PII in the resume/funnel state we want to build
-
-Our server-side state (for cross-device resume + reminder emails) stores in-progress
-applicant data — which is itself PII with retention obligations. The privacy promise
-("we delete it if you don't proceed") and the architecture choice interact. Small point,
-but it connects section 2 (states), section 3 (architecture) and compliance neatly.
-
-## 8. Defer list (explicitly)
-
-Section 3 asks "what would you build or investigate first, and what would you **defer**?"
-We have a strong build-first list but no named deferrals. Natural candidates: custom API
-direction (ruled out), white-labelling/Flinks styling beyond defaults, mobile app
-support, anything past the initial Cash Flow Preview v1. Naming deferrals is free points
-for "practical prioritization."
-
-## What this changes
-
-Nothing structural — the six-section skeleton holds. But #1 (staleness/refresh) is the
-one I'd most want an answer for before drafting `response.md`; it's the kind of
-follow-up a sharp interviewer will ask, and it touches CX, execution, *and* success
-criteria at once.
+1. **Incomplete-data edge cases** (their example) + staleness/refresh — section 2.
+2. **Defer list** — section 3, first bullet.
+3. **Operations + external partners coordination** — section 3, third bullet.
+4. **Continue/adjust/stop signals in your voice** — section 4, third bullet.
+5. Consolidate the "learn or validate" list into one ordered answer — section 1.
