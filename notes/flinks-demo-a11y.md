@@ -25,9 +25,14 @@ captures. The three demo steps Benjie pulled — "Enter your bank credentials", 
 the security question", "Bank verification" (account selection) — are precisely the
 screens that live *inside* the iframe.
 
-**Consequence:** no WCAG conformance claim exists from Flinks (`flinks-research.md` §3),
-and the markup we have cannot settle the widget's interior accessibility either way.
-This is now strictly a **hands-on validation** item.
+**Consequence:** Flinks publishes **no WCAG conformance claim** (`flinks-research.md` §3),
+but — promising — their [changelog](https://docs.flinks.com/changelog#flinks-connect)
+shows **active a11y work inside the widget**: October 2026 shipped screen-reader support
+on the credential screen (username/password fields now correctly announced). So the
+vendor is responsive on a11y without certifying it. The markup we have still cannot
+settle the widget's current interior accessibility either way — this remains strictly a
+**hands-on validation** item, with the changelog/account channel as the escalation path
+for anything we find.
 
 ## Known structural risks for the iframe contents (to verify live)
 

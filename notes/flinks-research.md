@@ -31,24 +31,29 @@
 
 ## 3. Accessibility — the headline finding
 
-- **No WCAG, VPAT/ACR, or accessibility-conformance content found anywhere** in Flinks'
-  docs, help center, or marketing site via targeted search. `flinks.com/accessibility`
-  returns an empty page. No accessibility statement located.
-- **Demo-markup inspection (2026-11-26) found avoidable defects in Flinks' own shipped
-  wrapper code** — not just an absence of claims. Captures of the live demo flow
-  (`notes/flinks-demo-markup/`) show: an **iframe with no `title`** (a defect the
-  embedding merchant would inherit), **mislabeled form fields** (every label points to
-  `referenceNumber`), **no focus management on step transitions**, a progress bar
-  announcing stale values, and hover-only tooltip content. Full analysis:
-  `notes/flinks-demo-a11y.md`. The wrapper would not pass WCAG 2.1 AA as-is; the
-  widget's *interior* (cross-origin iframe) still needs a hands-on screen-reader/keyboard
-  pass, which markup alone can't settle.
-- **Inference:** the merchant likely cannot get an accessibility conformance commitment
-  from Flinks and cannot restyle the widget's internals. Any WCAG obligations on the
-  funnel rest on the embedding page plus whatever the iframe happens to provide. The
-  mitigations available: own everything around the iframe (embedding contract: iframe
-  title, focus handoff, surrounding UI), raise a11y issues as vendor diligence, and
-  consider a manual fallback path that is fully accessible.
+- **No formal accessibility commitments** — no WCAG, VPAT/ACR, or accessibility-conformance
+  content found in Flinks' docs, help center, or marketing site via targeted search.
+  `flinks.com/accessibility` returns an empty page. No accessibility statement located.
+- **Promising counter-signal: Flinks is actively doing a11y work.** The
+  [Flinks changelog](https://docs.flinks.com/changelog#flinks-connect) (October 2026)
+  ships: *"Screen reader support on the credential screen: The username and password
+  fields on the Connect credential screen are now correctly announced by screen
+  readers… supports your accessibility requirements."* So no conformance *claims*, but a
+  real, recent a11y *fix inside the widget itself* — and a changelog channel we can use
+  to raise further findings as vendor diligence. (Adjacent changelog items also relevant
+  to us: September 2026 bank-outage warning banners inside Connect; April/May 2026
+  resume/pre-filled account selection on reconnect.)
+- **Demo-markup inspection (2026-11-26) found avoidable defects in Flinks' *host wrapper*
+  code** — untitled iframe, mislabeled form fields, no focus management on step
+  transitions. The wrapper is not what Fig embeds, and the wrapper findings are
+  Fig-ownable surface when *we* write the embed code. Interior-widget analysis and the
+  Fig-owned embedding contract: `notes/flinks-demo-a11y.md`.
+- **Inference:** Flinks appears responsive on a11y but doesn't certify conformance, and
+  the merchant can't restyle widget internals. Any WCAG obligations on the funnel rest
+  on the embedding page plus whatever the iframe happens to provide. The mitigations
+  available: own everything around the iframe (embedding contract: iframe title, focus
+  handoff, surrounding UI), raise a11y issues as vendor diligence via the changelog/
+  account channel, and consider a manual fallback path that is fully accessible.
 
 ## 4. Connection flow & documented edge cases
 
