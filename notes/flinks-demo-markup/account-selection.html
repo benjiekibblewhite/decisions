@@ -1,0 +1,365 @@
+<html lang="en"><head>
+        <meta charset="UTF-8">
+        <title>Flinks - Real-time banking</title>
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta name="description" content="Real-time banking">
+
+        <base href="/">
+
+        <link rel="shortcut icon" href="./favicon.ico">
+        <link rel="icon" href="./favicon.ico" type="image/x-icon">
+
+        
+            
+                <link rel="alternate" hreflang="en" href="https://flinkstoolbox.flinksapp.io/en/">
+            
+                <link rel="alternate" hreflang="fr" href="https://flinkstoolbox.flinksapp.io/fr/">
+            
+        
+    <link href="./main.css" rel="stylesheet"></head>
+
+    <body class="bank">
+        <div class="wrapper">
+            <nav class="navbar navbar-custom navbar-expand-lg navbar-light">
+                <div class="container">
+                    <div class="d-flex align-items-stretch w-100">
+                        <div class="d-flex align-items-center navbar-brand-wrapper hidden">
+                            
+                                <a class="navbar-brand main-logo text-hide navigation-action" href="./en/">
+                                    Flinks
+                                </a>
+                            
+                        </div>
+
+                        <span class="navbar-state d-flex align-items-center px-3">
+                            <h2>
+                                
+                                    <small>Real-time banking</small>
+                                
+
+                                <span data-step-state="current-text">Bank verification</span>
+                            </h2>
+                        </span>
+
+                        
+                            <div class="navbar-state d-flex align-items-center px-3 ml-auto">
+                                <h2>
+                                    <small>Step</small>
+                                    <span class="ws-nw">
+                                        <span data-step-state="current">3</span> / <span data-step-state="total">4</span>
+                                    </span>
+                                </h2>
+                            </div>
+                        
+                    </div>
+                </div>
+            </nav>
+
+            <div class="progress progress-custom">
+                <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 30%;"></div>
+            </div>
+
+            <div class="main py-3 py-md-5">
+                <div class="container content">
+                    <div class="row">
+                        <div class="col-md-10 offset-md-1">
+                            <div class="main-box">
+                                <div class="stepper">
+                                    
+                                        
+                                            <div class="step d-none" data-step="intro">
+                                        
+                                            <div>
+                                                
+                                                    
+                                                    <div id="introNoUpdates" hidden="">
+                                                        <p class="lead">This invitation has already been processed.</p>
+                                                    </div>
+                                                    <p class="lead" id="introDesc">This tool will help you quickly and safely confirm your identity and your banking information</p>
+
+                                                    
+                                                        <a href="#next" class="btn btn-start btn-lg btn-primary d-block d-md-inline-block" disabled="" data-step-trigger="next" id="nextStep">Get started</a>
+                                                    
+                                                    
+                                                
+
+                                                
+
+                                                
+
+                                                
+                                            </div>
+                                        </div>
+                                    
+                                        
+                                            <div class="step d-none" data-step="form">
+                                        
+                                            <div>
+                                                
+
+                                                
+                                                    
+                                                        <div class="d-flex">
+                                                            <a href="#back" class="ml-md-auto" data-step-trigger="previous">Go back to intro</a>
+                                                        </div>
+                                                    
+
+                                                    <h1 class="mb-2 mb-md-4">Let's get started.</h1>
+
+                                                    <form name="auth" novalidate="novalidate" class="was-validated">
+                                                        
+                                                            <div class="form-group mb-3">
+                                                                <label for="referenceNumber">
+                                                                    Reference Number
+
+                                                                    
+                                                                        <span class="badge badge-primary badge-pill" data-toggle="tooltip" data-placement="top" title="" data-original-title="This number is found in your welcome letter">?</span>
+                                                                    
+                                                                </label>
+
+                                                                <input type="number" class="form-control" id="referenceNumber" name="referenceNumber" placeholder="123456" optional="" value="" aria-invalid="false">
+                                                            </div>
+                                                        
+                                                            <div class="form-group mb-3">
+                                                                <label for="referenceNumber">
+                                                                    Date of Birth
+
+                                                                    
+                                                                </label>
+
+                                                                <input type="date" class="form-control" id="birthdate" name="birthdate" placeholder="Date of Birth" optional="" value="" aria-invalid="false">
+                                                            </div>
+                                                        
+                                                            <div class="form-group mb-3">
+                                                                <label for="referenceNumber">
+                                                                    Email
+
+                                                                    
+                                                                </label>
+
+                                                                <input type="email" class="form-control" id="email" name="email" placeholder="Email" optional="" value="" aria-invalid="false">
+                                                            </div>
+                                                        
+                                                            <div class="form-group mb-3">
+                                                                <label for="referenceNumber">
+                                                                    Phone number
+
+                                                                    
+                                                                </label>
+
+                                                                <input type="tel" class="form-control" id="phone" name="phone" placeholder="514-555-5555" optional="" value="" aria-invalid="false">
+                                                            </div>
+                                                        
+
+                                                        
+                                                            <small>By clicking this button, you agree to the <a href="" target="_blank" rel="noreferrer noopener">Terms &amp; Conditions</a>.</small><br><br>
+                                                        
+
+                                                        <button type="submit" class="btn btn-lg btn-primary form-submit d-block d-md-inline-block">Validate my identity</button>
+                                                    </form>
+                                                
+
+                                                
+
+                                                
+                                            </div>
+                                        </div>
+                                    
+                                        
+                                            <div class="step" data-step="bank">
+                                        
+                                            <div>
+                                                
+
+                                                
+
+                                                
+                                                    <div class="iFrame-wrapper">
+                                                        <div class="py-5">
+                                                            <div class="progress-circular d-none" data-percentage="100">
+                                                                <span class="progress-left">
+                                                                    <span class="progress-bar"></span>
+                                                                </span>
+
+                                                                <span class="progress-right">
+                                                                    <span class="progress-bar"></span>
+                                                                </span>
+                                                            </div>
+                                                        </div>
+
+                                                        <iframe id="iFrame" class="iFrame" data-src="https://toolbox-oauth-iframe.private.fin.ag/v2/?customerName=Flinks&amp;theme=light&amp;backgroundColor=f4f4f4&amp;foregroundColor1=000000&amp;desktopLayout=true&amp;headerEnable=true&amp;demo=true&amp;daysOfTransactions=Days90&amp;fixedHeightEnable=false&amp;accountSelectorEnable=true&amp;enhancedMFA=true&amp;detailsAndStatementEnable=false&amp;version=2&amp;paystubsEnabled=true&amp;language=en&amp;tag=referenceNumber%3D123456%2Cbirthdate%3D1988-06-17%2Cemail%3Dkibben%40gmail.com%2Cphone%3D4166695553" src="https://toolbox-oauth-iframe.private.fin.ag/v2/?customerName=Flinks&amp;theme=light&amp;backgroundColor=f4f4f4&amp;foregroundColor1=000000&amp;desktopLayout=true&amp;headerEnable=true&amp;demo=true&amp;daysOfTransactions=Days90&amp;fixedHeightEnable=false&amp;accountSelectorEnable=true&amp;enhancedMFA=true&amp;detailsAndStatementEnable=false&amp;version=2&amp;paystubsEnabled=true&amp;language=en&amp;tag=referenceNumber%3D123456%2Cbirthdate%3D1988-06-17%2Cemail%3Dkibben%40gmail.com%2Cphone%3D4166695553"></iframe>
+                                                    </div>
+
+                                                    
+                                                      <div class="disclaimerText">
+                                                          <p><b></b></p>
+                                                          <p> <a href="" target="_blank" rel="noreferrer noopener"></a></p>
+                                                      </div>
+                                                  
+
+                                                
+
+                                                
+                                            </div>
+                                        </div>
+                                    
+                                        
+                                            <div class="step d-none" data-step="results">
+                                        
+                                            <div>
+                                                
+
+                                                
+
+                                                
+
+                                                
+                                                    
+                                                        <!--htmlWebpackPlugin.options.env == 'production'-->
+                                                        <div class="text-center">
+                                                            <h2>Your bank account was connected successfully!</h2>
+                                                            <p class="lead my-3">A rep will review your application and contact you shortly.</p>
+                                                        </div>
+                                                    
+                                                
+                                            </div>
+                                        </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="footer-nav">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="d-flex flex-column flex-md-row align-items-center py-3">
+                                <ul class="list-inline my-3 text-center text-md-left">
+                                    <li class="list-inline-item mx-3">
+                                        <a href="https://flinks.com" target="_blank" rel="noreferrer noopener">
+                                            flinks.com
+                                        </a>
+                                    </li>
+
+                                    
+                                        <li class="list-inline-item mx-3">
+                                            <a href="https://flinks.com/contact/sales" target="_blank" rel="noreferrer noopener">
+                                                Contact Us
+                                            </a>
+                                        </li>
+                                    
+
+                                    
+                                        
+                                            
+                                        
+                                            
+                                                <li class="list-inline-item mx-3">
+                                                    <a href="./fr/" class="navigation-action">
+                                                        
+
+                                                        
+                                                            Français
+                                                        
+
+                                                        
+                                                    </a>
+                                                </li>
+                                            
+                                        
+                                    
+                                </ul>
+
+                                <div class="ml-md-auto">
+                                    
+                                        <ul class="list-inline list-unstyled mb-0 text-center text-md-right">
+                                            
+                                                <li class="list-inline-item">
+                                                    <a href="tel:18885555556" data-toggle="tooltip" data-html="true" title="" data-original-title="&lt;ul class='list-unstyled small mb-0 text-center text-md-left'&gt;&lt;li&gt;Mon - Fri: 9AM-8PM&lt;/li&gt;&lt;li&gt;Sat: 9AM-5PM&lt;/li&gt;&lt;/ul&gt;">1 888 555-5556</a>
+                                                </li>
+                                            
+
+                                            
+                                        </ul>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="container footer text-center text-md-left">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="d-flex flex-column flex-md-row my-3">
+                            <div>
+                                <p class="small">
+                                    
+                                        ™ Trademark of
+                                        Flinks, All Right Reserved.
+                                    
+                                </p>
+                            </div>
+
+                            <div class="ml-md-auto">
+                                <ul class="list-inline small">
+                                    
+
+                                    
+
+                                    
+                                        <li class="list-inline-item">
+                                            <a href="https://flinks.com/privacy" target="_blank" rel="noreferrer noopener">
+                                                Privacy
+                                            </a>
+                                        </li>
+                                    
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="text-md-right small">
+                            Powered by: <a data-toggle="collapse" href="#flinks-info">Flinks</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+
+            <div class="collapse" id="flinks-info">
+                <div class="container my-2">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="my-4">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <h3 class="h5 mb-3">Industry Level Security</h3>
+                                        <p>This service uses industry-level security with HTTPS 256-bit encryption.</p>
+                                    </div>
+
+                                    <div class="col-md-5">
+                                        <h3 class="h5 mb-3">Read Only Information</h3>
+                                        <p>The information retrieved is read only. No one can move money using this service.</p>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <h3 class="h5 mb-3">Security</h3>
+                                        <p><a href="" target="_blank" rel="noreferrer noopener">Learn more about our security.</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <script type="text/javascript" src="./bundle.js"></script>
+
+</body></html>
