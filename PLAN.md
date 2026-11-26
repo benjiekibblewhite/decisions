@@ -14,6 +14,20 @@ Three artifacts, one interview:
 - **Branding**: Fig palette pulled from fig.ca — deep green `#083633`, sand `#F7F7EB`, mint `#7AF0D4`, teal `#005151`, orange accent `#E3522B`. Logo saved at `assets/fig-logo.svg` (uses `currentColor`, so it's recolorable via CSS). Custom theme CSS; elegant serif headings + clean sans body.
 - **Shape**: ~10 slides — title, agenda, scenario recap, then roughly one per case-study section, closing on a discussion prompt. Speaker notes included.
 
+## Integration decisions (made)
+
+- **Stay on Flinks Connect (hosted iframe) — the default offering.** Rationale (Benjie,
+  2026-11-26): Flinks ships active a11y work (October 2026 screen-reader fix on the
+  credential screen, within the last month), the demo-markup findings were not deeply
+  egregious and are manually verifiable, and it's what we already use. The custom-API
+  direction (`notes/flinks-custom-api.md`) is ruled out for this initiative — its
+  a11y advantage doesn't justify the OAuth plumbing and compliance surface, and the
+  legacy credential-capture path is off the table entirely.
+- **Consequence:** our a11y ownership is the embedding contract + everything around the
+  iframe + the fallback path (see `notes/flinks-demo-a11y.md`), plus a hands-on
+  verification pass of the live widget before launch, with findings raised to Flinks
+  via their changelog/account channel.
+
 ## Strategy
 
 - **This is a judgment interview, not a coding task.** The rubric ("What We're Looking For") maps 1:1 to the six sections. Every bullet in our response should make it easy for them to tick a box.
@@ -39,6 +53,6 @@ Three artifacts, one interview:
 
 ## Open questions
 
-- When is the interview? (Sets how deep phases 4 and 6 go.)
-- Which real projects/stories from the user's background can anchor the leadership and collaboration sections?
-- Any known details about Fig's stack or the team setup? (Helps make execution-strategy answers concrete.)
+- ~~When is the interview?~~ Interview is 2026-11-30 (5 days from kickoff). Phases 4 and 6 go deep.
+- ~~Which real projects/stories from the user's background can anchor the leadership and collaboration sections?~~ Dropped per Benjie — keep the prep focused on the proposal itself.
+- Any known details about Fig's stack or the team setup? (Helps make execution-strategy answers concrete; captured as "what we need to validate" in `notes/execution-architecture.md`.)

@@ -89,7 +89,10 @@ Short checklist of what we control and must get right, regardless of Flinks' int
 
 ## Verdict
 
-Interior accessibility of the Flinks widget: **unverified, with known structural risks
-and zero vendor commitments on file**. Fig's own surface around the iframe: fully
-ownable and remediable — the embedding contract above plus the fallback path is the
-deliverable we control end-to-end.
+Interior accessibility of the Flinks widget: **unverified, with known structural risks,
+zero vendor conformance commitments on file, but a live a11y-fix changelog channel —
+decided acceptable** (Benjie, 2026-11-26): we stay on the default Connect offering, run
+a hands-on verification pass of the live widget before launch as a checklist item (not
+a blocker), and raise findings to Flinks as vendor diligence. Fig's own surface around
+the iframe: fully ownable and remediable — the embedding contract above plus the
+fallback path is the deliverable we control end-to-end.
