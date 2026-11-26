@@ -70,6 +70,11 @@ blocking it.
 Each piece is shippable and valuable alone; a slip in any one doesn't sink the rest.
 That's the direct answer to "delivery risk."
 
+**Defer (Benjie, 2026-11-26):** session-resume, if it doesn't already exist. Nice-to-have,
+not a blocker. The non-negotiable is the **modular, configurable funnel itself** — step
+order driven by config/flags so moving a step is a client-side switch, not a refactor.
+Modularity first; resume capability when the foundation earns it.
+
 **6. Testing strategy.**
 - Contract tests per step (declared inputs/outputs enforced in CI).
 - Journey tests run over config matrices, not hardcoded paths.

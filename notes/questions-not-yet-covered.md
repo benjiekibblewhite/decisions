@@ -8,12 +8,9 @@
 ## 1. Recommendation
 
 - ❌ "Would you pursue the initiative? Why or why not?" — stance deliberately open.
-- 🟡 "What would you want to learn or validate before committing to a broader rollout?"
-  The substance exists but is scattered: shadow mode (now recorded as *first* validation,
-  `notes/decision-map.md` #4), funnel architecture as-built (`notes/execution-architecture.md`
-  validate list), fallback-path existence, data-retention claim (`notes/decision-map.md`
-  #1–2), Flinks a11y hands-on pass, Cash Flow Preview latency. Needs consolidation into
-  one answer — and the ordering (what *first*) is now clear.
+- ✅ "What would you want to learn or validate before committing to a broader rollout?"
+  Consolidated into one ordered list: `notes/validate-first.md` (shadow mode first, then
+  front-end due diligence, then partner/compliance inputs).
 
 ## 2. Customer Experience and Technical Tradeoffs
 
@@ -38,9 +35,9 @@
 
 - 🟡 "What would you build or investigate first, and what would you defer?" — build-first
   is ✅ (instrument → decouple dark → shadow plumbing → A/B → rollout,
-  `notes/execution-architecture.md` §5). **Defer: ❌ nothing named.** Natural candidates
-  already implied: custom-API direction (ruled out), Flinks white-labelling beyond
-  defaults, anything beyond Cash Flow Preview v1.
+  `notes/execution-architecture.md` §5). **Defer: ✅ (Benjie, 2026-11-26):** session-resume
+  if it doesn't already exist; the non-negotiable is the modular, configurable funnel —
+  flag-driven step order so moving a step is a client-side switch.
 - ✅ "How would you structure the front-end work so the team can test the change
   safely?" — config-driven orchestration, flags, dark launch, kill switch, staged
   rollout.
@@ -53,8 +50,12 @@
     support load, manual-review queues, agent tooling for the new flow are all unaddressed.
   - Back-end Engineering: 🟡 only implicitly (server-side state contract, webhook HMAC,
     analytics events).
-  - **External partners: ❌ never mentioned**, despite being called out in the scenario's
-    assumptions. Partitioning of work, review/onboarding, ownership after handover.
+  - **External partners: ✅ (Benjie, 2026-11-26):** Flinks *is* the external partner. He
+    expects open communication with their team and would **own** raising issues and
+    following up on fixes — e.g., manual a11y findings go to Flinks through him, tracked
+    to resolution.
+  - **Operations: ❌ still unaddressed** — support load, manual-review queues, agent
+    tooling for the new flow. Benjie will visit this later.
 
 ## 4. Success Criteria
 
@@ -79,7 +80,9 @@
 ## The short list to close
 
 1. **Incomplete-data edge cases** (their example) + staleness/refresh — section 2.
-2. **Defer list** — section 3, first bullet.
-3. **Operations + external partners coordination** — section 3, third bullet.
-4. **Continue/adjust/stop signals in your voice** — section 4, third bullet.
-5. Consolidate the "learn or validate" list into one ordered answer — section 1.
+2. **Operations coordination** (support load, manual-review queues, agent tooling) —
+   section 3, third bullet.
+3. **Continue/adjust/stop signals in your voice** — section 4, third bullet.
+
+(Closed since the first audit: defer list ✅, external partners ✅, validate-first
+consolidation ✅ — see `notes/validate-first.md`.)
