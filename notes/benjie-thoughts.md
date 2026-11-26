@@ -61,6 +61,13 @@
   helps with communicating to BOTH parties about the disconnect, and collaboratively
   coming up with a solution that meets all needs, OR accepting trade-offs because one need
   is more important than another in that specific context.
+- **(Added 2026-11-26)** I involve myself in those conversations as I can. I am an equal
+  participant. Part of my job is to surface information to help people make holistic
+  decisions. If there is a technical reason we might favour one stakeholder's position
+  over another, and my information might help make an informed choice, my responsibility
+  is to raise that in a clear way. Open question I'm working on: with unresolved
+  technical or policy decisions, how can I help those decisions get made, and who do I
+  need to follow up with?
 - Re: unresolved technical or policy decisions — the nice thing is that it's much faster
   now to develop things. If, say, there is a policy decision that will affect how we build
   something, and it can go one of two ways, then we can use AI to develop detailed
