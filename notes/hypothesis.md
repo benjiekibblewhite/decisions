@@ -13,6 +13,19 @@ values are owned by data/commercial stakeholders.
 
 ## Sub-hypotheses (each falsifiable on its own)
 
+**Shadow mode, in plain terms:** Fig's current flow already connects Flinks after the
+offer, so cash-flow data on approved applicants is *already being collected today*.
+Shadow mode means: for a sample of those applicants, the data team also scores them
+using cash-flow features **in the background and changes nothing** — no different offer,
+no moved step, nothing the customer can see. Then compare: "what decision *would* we
+have made with the cash-flow data?" vs "what did we actually make?" If the answers
+barely differ, the data doesn't buy anything and the whole initiative fails before we
+ask a single customer to feel new friction. If they differ a lot (better approvals,
+fewer defaults), H1 is validated on real Fig customers for near-zero cost. It's a
+data-team experiment, not a front-end project — the only front-end involvement is the
+instrumentation/events already in the plan. (Benjie: interesting and worth raising with
+the data team; explicitly **not** a front-end implementation concern.)
+
 - **H1:** Cash-flow features measurably improve decision quality over bureau-only.
   Measured in shadow mode — collect the data where it's already collected today, score
   in the background, change nothing for the customer; compare what decisions *would

@@ -33,15 +33,19 @@ Order, eligibility, and enablement served from a config/flag system:
 - Kill switch: if Flinks has a bad day (status.flinks.com incident), flip routing back
   to the current funnel in one config change.
 
-**3. Server-side state as source of truth.**
-Benjie's point #4 generalized: persist funnel progress server-side per applicant. Then:
-- **Resume / jump-to-step works** — a customer who fails Flinks MFA and leaves can
-  return directly to the bank-link step, even on another device (relevant: "my password
-  is saved on a different device").
+**3. State that enables resume — client + server hybrid (Benjie's refinement,
+2026-11-26).**
+Benjie's requirement: a user can jump into whatever step from anywhere — walk away and
+think, come back. Storage split:
+- **Client-side (AsyncStorage on RN, localStorage on web)** is enough for instant resume
+  on the same device — cheap, no backend dependency.
+- **Server-side progress is still required** for two of Benjie's own requirements:
+  cross-device resume ("my password is saved on a different device") and **follow-up
+  emails reminding them where they are** — an email implies a server-side record keyed to
+  the applicant. So: client-side for convenience, server-side as source of truth.
 - Steps become stateless renderers over state; retries are idempotent; "save & finish
-  later" is a first-class transition, not a hack.
-- Analytics read the same state, so experiment instrumentation and product behavior
-  never disagree.
+  later" is a first-class transition, not a hack. Analytics read the same state, so
+  experiment instrumentation and product behavior never disagree.
 
 **4. Failure handling at the router, not in the widget.**
 Flinks error events (from `notes/flinks-research.md`: `RETRY_LATER`, `INVALID_LOGIN`,
