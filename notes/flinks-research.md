@@ -34,11 +34,21 @@
 - **No WCAG, VPAT/ACR, or accessibility-conformance content found anywhere** in Flinks'
   docs, help center, or marketing site via targeted search. `flinks.com/accessibility`
   returns an empty page. No accessibility statement located.
+- **Demo-markup inspection (2026-11-26) found avoidable defects in Flinks' own shipped
+  wrapper code** — not just an absence of claims. Captures of the live demo flow
+  (`notes/flinks-demo-markup/`) show: an **iframe with no `title`** (a defect the
+  embedding merchant would inherit), **mislabeled form fields** (every label points to
+  `referenceNumber`), **no focus management on step transitions**, a progress bar
+  announcing stale values, and hover-only tooltip content. Full analysis:
+  `notes/flinks-demo-a11y.md`. The wrapper would not pass WCAG 2.1 AA as-is; the
+  widget's *interior* (cross-origin iframe) still needs a hands-on screen-reader/keyboard
+  pass, which markup alone can't settle.
 - **Inference:** the merchant likely cannot get an accessibility conformance commitment
   from Flinks and cannot restyle the widget's internals. Any WCAG obligations on the
   funnel rest on the embedding page plus whatever the iframe happens to provide. The
-  mitigations available: own everything around the iframe, raise a11y issues as vendor
-  diligence, and consider a manual fallback path that is fully accessible.
+  mitigations available: own everything around the iframe (embedding contract: iframe
+  title, focus handoff, surrounding UI), raise a11y issues as vendor diligence, and
+  consider a manual fallback path that is fully accessible.
 
 ## 4. Connection flow & documented edge cases
 
