@@ -68,9 +68,12 @@
   guaranteed rate. Fig's "Guaranteed APR" is a stronger promise than industry norm —
   worth noting: cash-flow-before-offer makes that guarantee safer.
 - **Canada**: no direct FCAC rule on prequal-to-offer APR mismatch found. Relevant
-  incoming context: **Consumer-Driven Banking (Bill C-69)** mandates consent-driven
-  read-only access by early 2026 — will change the credential-sharing UX Fig relies on.
-  [VLink summary](https://vlinkinfo.com/blog/open-banking-in-canada)
+  incoming context: the open banking framework was enacted via Bill C-69 (2024), then
+  **repealed and replaced by the Consumer-Driven Banking Act (Bill C-15, Royal Assent
+  2026-03-26)** — Bank of Canada supervision, an accreditation registry, a statutory
+  (not-yet-in-force) screen-scraping prohibition, and liability even when using third
+  parties. Details and sources: `notes/flinks-custom-api.md` §2. This will change the
+  credential-sharing UX Fig currently relies on.
 
 ## Unknowns / couldn't verify
 
