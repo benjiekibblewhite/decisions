@@ -45,6 +45,14 @@ affect new entrants only.**
    closes, at which point stragglers get the explicit restart/migration policy. Length
    is tied to the funnel's natural completion time; resume capability extends the tail.
    Owned by product/compliance, executed deliberately, and rare.
+   - **Restart UX (Benjie, 2026-11-28):** a returning user who must restart gets an
+     explicit, friendly explanation — *"Welcome back! Our process has changed since you
+     started with us, and we may need you to provide some information again."* — and we
+     **auto-fill every step whose data we still hold and that's still valid** (e.g., IDV
+     already completed carries over), so the restart costs them only the genuinely new
+     steps. Worst case in his example: bank connection is now required earlier, offers
+     without the full data set are no longer supported, and only that step (plus
+     dependents) must be redone.
 4. **Store, unchanged from before:** completed-set + outputs + version pins. The event
    log stays a diagnostic, not a routing input.
 
