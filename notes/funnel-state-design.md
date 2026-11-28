@@ -40,8 +40,11 @@ affect new entrants only.**
    first *eligible* incomplete step in order — not merely the first incomplete one).
    The "steps declare inputs" contract is what makes this sound.
 3. **"Changed beyond recognition" is a policy decision, not router behavior.** Sunset a
-   version with a drain period, or explicitly restart affected users with fresh
-   consent — owned by product/compliance, executed deliberately, and rare.
+   version with a drain period — the window in which the old version keeps serving
+   in-flight users (new entrants get the new version) until they complete or the window
+   closes, at which point stragglers get the explicit restart/migration policy. Length
+   is tied to the funnel's natural completion time; resume capability extends the tail.
+   Owned by product/compliance, executed deliberately, and rare.
 4. **Store, unchanged from before:** completed-set + outputs + version pins. The event
    log stays a diagnostic, not a routing input.
 
