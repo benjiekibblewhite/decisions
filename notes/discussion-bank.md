@@ -63,3 +63,17 @@ regulated — notification consent must be captured in-flow.
    require bank connection before funds are disbursed (as the current flow effectively
    does). **Flag: this is something we'd definitely want to see in place, if it isn't
    already implemented.**
+
+## §3 Back-end collaboration (Benjie's position, 2026-11-28)
+
+- Closely embedded with back-end devs: joint planning, same standups, no throw-over-
+  the-wall handoffs.
+- Collaborate on the schema for any new/changed server contracts. Expectation: the
+  server↔client contract doesn't change *much* for this initiative — the step relocation
+  is mostly client-side routing over existing data.
+- **Nuance on the state model:** if server-side state management doesn't exist yet,
+  locking down that contract is an *early priority* even though the resume *feature* is
+  deferred. Defer the resume UX, not the foundation — the schema is cheapest to get
+  right before multiple consumers depend on it, and it unblocks ops visibility
+  (agent view), notifications, and the delayed-response design later.
+  (Refines `notes/execution-architecture.md` §3 and the defer position in §5.)
