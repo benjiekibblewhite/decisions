@@ -20,13 +20,13 @@
   responses or incomplete data?"
   - Connection failure: ✅ strong (Flinks error codes → router-level recovery,
     save-and-resume, no dead-ends).
-  - Loading/delayed: 🟡 research-level only (no documented Flinks latency SLA;
-    variable-latency Cash Flow Preview) — not yet in Benjie's own words.
-  - **Incomplete data: ❌ the weakest of their named examples.** Thin/new accounts,
-    sparse transaction history, partial coverage — never deeply addressed. Also adjacent:
-    **data staleness** (connection is weeks old by funding — does the data refresh at
-    booking via Flinks Reconnect?), which their question doesn't name but an interviewer
-    will.
+  - Loading/delayed: ✅ Benjie's "processing" state design (leave open or we'll notify
+    you) — `notes/discussion-bank.md` §2.
+  - **Incomplete data: ✅ (Benjie, 2026-11-28)** — manual-upload idea raised, then
+    reconsidered on fraud grounds (his IDV experience: uploaded images > live capture
+    for fraud). Current leaning: route to offer-without-cash-flow instead. Open items
+    recorded in `notes/discussion-bank.md` §2. Adjacent staleness/refresh question still
+    open.
 - ✅ "Balance a clear and accessible experience with collecting the required
   information?" — the trust screen + COGA/persona material; this is the strongest-covered
   question in the whole case.
@@ -54,8 +54,10 @@
     expects open communication with their team and would **own** raising issues and
     following up on fixes — e.g., manual a11y findings go to Flinks through him, tracked
     to resolution.
-  - **Operations: ❌ still unaddressed** — support load, manual-review queues, agent
-    tooling for the new flow. Benjie will visit this later.
+  - **Operations: 🟡 in progress (2026-11-28)** — question list drafted for Benjie in
+    `notes/discussion-bank.md` §3 (agent visibility, exception queues, notifications/
+    CASL, knowledge base, kill-switch authority, funding-time verification, pilot
+    volume, fraud-ops handoff).
 
 ## 4. Success Criteria
 
@@ -64,11 +66,11 @@
   time-to-fund, FPD30, vintage curves (research-backed, `notes/cohort-measurement-research.md`).
 - ✅ "How would you tell whether the change is creating too much friction?" — conversion
   drop worse than expected quality gain; localized to the bank-link step.
-- 🟡 "What signals would lead you to continue, adjust or stop?" — thresholds are
-  explicitly delegated to data/commercial stakeholders, and the staged guardrails exist
-  in research, but there is **no explicit signal→action articulation in Benjie's voice**
-  (e.g., "Flinks error rate > X for Y hours → config kill-switch back to current flow").
-  One crisp table would close this.
+- ✅ "What signals would lead you to continue, adjust or stop?" — Benjie's explicit
+  rules (2026-11-28): stop on error-rate threshold; stop on drop-off beyond the
+  break-even number; continue otherwise; adjust when close-but-improvable (worked
+  example: drop-off at the *explanation* step → improve benefit positioning). See
+  `notes/discussion-bank.md` §4.
 
 ## 5. Leadership and Alignment
 
@@ -79,10 +81,10 @@
 
 ## The short list to close
 
-1. **Incomplete-data edge cases** (their example) + staleness/refresh — section 2.
-2. **Operations coordination** (support load, manual-review queues, agent tooling) —
-   section 3, third bullet.
-3. **Continue/adjust/stop signals in your voice** — section 4, third bullet.
+1. **Data staleness/refresh** (connection weeks old by funding — refresh at booking?) —
+   section 2. *(Incomplete data itself now answered — `notes/discussion-bank.md` §2.)*
+2. **Operations coordination** — question list drafted in `notes/discussion-bank.md` §3;
+   Benjie to answer. *(Signals now answered — `notes/discussion-bank.md` §4.)*
 
 (Closed since the first audit: defer list ✅, external partners ✅, validate-first
 consolidation ✅ — see `notes/validate-first.md`.)
