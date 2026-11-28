@@ -43,24 +43,23 @@ regulated — notification consent must be captured in-flow.
   convinced the ask is good for them → iterate on positioning ("here's what you get
   for this"), not on the step's existence.
 
-## §3 Operations — questions for Benjie to answer
+## §3 Operations — Benjie's answers (2026-11-28)
 
-1. **Agent visibility:** when a stuck customer calls support mid-funnel, can agents see
-   their funnel state (especially bank-link status and Flinks error codes)? If not,
-   that's a build item for us.
-2. **Manual exception queues:** which new exceptions land on ops — unsupported
-   institution, incomplete data, stale connection at funding — and who processes them?
-   What's the SLA?
-3. **Notification operations:** who owns sending reminder/follow-up emails and texts
-   (templates, sending infra, CASL consent records, opt-outs)?
-4. **Agent knowledge base:** agents need the answer to "why do you need my bank info?"
-   in their own words — the trust copy we write for customers becomes their script; is
-   there a process to feed it to them?
-5. **Kill-switch authority:** during a Flinks outage, who flips the routing config, and
-   who owns customer communication while it's off?
-6. **Funding-time verification:** with the connection now weeks old at booking, does ops
-   re-verify anything before disbursement — and is that a manual step or automated?
-7. **Pilot volume:** can ops absorb the manual-exception spike a limited-market pilot
-   creates, or do we throttle the rollout to their capacity?
-8. **Fraud-ops handoff:** if any document-upload fallback survives the fraud review,
-   who reviews flagged uploads, and do they have tooling (or do we need to build it)?
+1. **Agent visibility: ✅ build it.** Support agents need a view of funnel state (bank-link
+   status, Flinks error codes) — and critically, **agents must be able to tell which
+   version of the funnel / experiment arm a user is in**, if they don't already have
+   that. Flag as a must-have.
+2. *(exception-queue ownership — unanswered, low priority)*
+3. **Agent knowledge base:** linking-account content presumably already exists; the only
+   new material is *"we use this data to get you an offer that's a better fit for your
+   needs and situation."*
+4. **Outage response: runbook is the deliverable.** Assume an on-call rotation /
+   automated alerting exists. Core part of how we work with ops: **we provide a runbook**
+   covering how to disable the flag/experiment during an outage or any other issue.
+5. *(notification-sending ownership — out of scope for this answer)*
+6. **Experiment launch comms:** flag to ops when the experiment launches and what users
+   should expect to see — light-touch, but worth doing.
+7. **Funding-time verification — bigger question, out of scope here.** Possible answer:
+   require bank connection before funds are disbursed (as the current flow effectively
+   does). **Flag: this is something we'd definitely want to see in place, if it isn't
+   already implemented.**
