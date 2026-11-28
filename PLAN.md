@@ -31,7 +31,7 @@ Three artifacts, one interview:
 ## Strategy
 
 - **This is a judgment interview, not a coding task.** The rubric ("What We're Looking For") maps 1:1 to the six sections. Every bullet in our response should make it easy for them to tick a box.
-- **Take a clear, defensible position.** Wishy-washy "it depends" loses. Early leaning: pursue it, but as a staged, measurable experiment rather than a full commitment — validate funnel impact before rolling out broadly. We'll pressure-test this before committing it to paper.
+- **Take a clear, defensible position.** ~~Wishy-washy "it depends" loses.~~ **DECIDED (Benjie, 2026-11-28): Yes, pursue it.** Ideally with support to build the foundation first if it's missing: a modular, configurable funnel and server-side state. Rationale: funnels are exactly the places we adjust frequently and want to experiment fast, so architecting for easy change is something he'd want to see anyway. If that support isn't there (pressure not to spend the time), still proceed — but flag it as a risk that makes him nervous about the initiative's future.
 - **Front-end ownership is the differentiator.** Anyone can talk underwriting. We win on: connection-flow states and edge cases, progressive disclosure, accessibility, failure recovery, and how to instrument the journey to *prove* whether friction increased.
 - **The AI Usage section is free marks.** We're doing the prep with AI right now — keep an honest log (`notes/ai-usage-log.md`) of what AI did vs. what was our judgment. That section writes itself and is authentic.
 
