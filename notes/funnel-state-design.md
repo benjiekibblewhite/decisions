@@ -19,46 +19,40 @@
   position? Do we need a version ID — and if the flow changed beyond recognition, start
   the user over?
 
-## Assistant's position (for Benjie to react to)
+## Assistant's position — REVISED after Benjie's pushback (2026-11-28)
 
-**State machine: adopt the model, skip the framework.** No branching means a state
-machine *library* is overkill — but the *model* is exactly right, because its value
-isn't branching, it's that **transitions become the single seam** where side effects
-live: persist progress, emit analytics, validate step output. Implement as an ordered
-step registry + a pure `nextStep(config, completedSteps)` function. That's a state
-machine in the trivial sense; you get the reasoning discipline without the machinery.
+**Benjie's correction (correct):** the "derive under whatever config exists today" framing
+treats the funnel as a bag of independent steps. It isn't — steps have *dependencies*
+(the offer requires bureau + cash-flow; later steps require the personal info collected
+at entry), the user consented to a *specific* journey (the "why we ask" disclosure
+describes that flow — fluid re-routing could taint consent), and an experiment arm must
+stay pure for cohort integrity. Fluid re-routing of returning users is a bug, not a
+feature.
 
-**The key design move: store facts, derive position.**
-- **Store:** the set of completed steps + their outputs (data), plus the config/arm
-  version pinned at funnel entry. Optionally an append-only event log.
-- **Derive:** "current step" = first incomplete step in config order. Never store
-  position; always compute it.
+**Revised model: users belong to the funnel version they started; version changes
+affect new entrants only.**
+1. **Pin config version at entry** — ideally resolve and pin the actual config
+   *content*, so superseded versions keep serving until their cohort drains (the way
+   experimentation platforms treat flag cohorts).
+2. **Derive position only within the pinned version**, and make derivation
+   *dependency-aware*: a step is eligible only when its declared required inputs are
+   satisfied by the completed-set (`nextStep(config, completed, outputs)` returns the
+   first *eligible* incomplete step in order — not merely the first incomplete one).
+   The "steps declare inputs" contract is what makes this sound.
+3. **"Changed beyond recognition" is a policy decision, not router behavior.** Sunset a
+   version with a drain period, or explicitly restart affected users with fresh
+   consent — owned by product/compliance, executed deliberately, and rare.
+4. **Store, unchanged from before:** completed-set + outputs + version pins. The event
+   log stays a diagnostic, not a routing input.
 
-Why this dissolves Benjie's edge cases:
-- *Step removed from config* → derivation skips it; no special handling.
-- *Step moved* → the resumed user follows the new order — arguably the desired behavior
-  (nobody maintains the old flow just for stragglers).
-- *Step ID gone* → same as removed.
-- *Config version pinned at entry* → an experiment arm never silently changes mid-
-  flight for a user, and we know which funnel version any user saw (also exactly what
-  support agents need — `notes/discussion-bank.md` §3.1).
+**What this concedes:** no platform-level fluidity; a user mid-flight is structurally
+unaware of config evolution. **What it keeps:** position never stored (still derived
+within-version), stale *step semantics* still handled by step-versioned outputs
+(re-run only what actually changed), and "which version is this user on" remains a
+trivial query for support agents and experiment analysis.
 
-**Restart only when facts go stale, not when config changes.** Completion records
-carry the *step's version*. If a step's semantics change (new version), its old outputs
-are invalid → re-run that step only. That's the entire restart policy — rare and
-surgical, instead of "flow changed, start over."
-
-**Answering "entire machine state vs step ID":**
-- Entire machine state: overkill — serializes config into user records; every config
-  change becomes a data migration.
-- Step ID alone: too fragile — it's precisely the failure modes Benjie spotted, and it
-  discards the outputs.
-- Completed-set + outputs + version: the small, correct version of "the whole machine
-  state" — you store the machine's *facts*, not the machine.
-
-**History/event log:** keep one (append-only, step_completed events) — but for
-analytics, debugging, and ops visibility. Routing never depends on it; "last completed
-step" is derivable. History is a diagnostic, not a routing input.
+**State machine verdict, refined:** the model still earns its keep — but the machine a
+user is in is *their version's* machine, not the platform's current one.
 
 ## Open for Benjie
 
