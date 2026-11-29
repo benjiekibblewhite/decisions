@@ -171,21 +171,23 @@
 
     <section>
       <p class="kicker">User perspective 3/3</p>
-      <h2>Accessibility is mostly cognitive — and it shapes this screen.</h2>
-      <p>The W3C COGA personas are a practical design tool for <em>how we present and describe things</em> — on any screen, but especially the one where we ask for someone's bank:</p>
+      <h2>Designing the pre-connection screen for real people.</h2>
+      <p>The screen where we ask for someone's bank is where the trust is earned or lost. The W3C COGA personas are how I'd design it — a lens for <em>how we present and describe things</em> that helps <strong>everyone</strong>, not just the people those personas represent:</p>
       <ul>
-        <li><strong>Sophie</strong> (Down syndrome): acronyms and unfamiliar words block her → plain language only; "bureau," "underwriting," "NSF" never appear.</li>
-        <li><strong>Yuki</strong> (ADHD): loses focus in dense text → short chunks, one idea per block, visible progress.</li>
-        <li><strong>Tal</strong> (dyslexia): overlooks information → unambiguous primary actions, instructions that don't disappear.</li>
-        <li>Plus the <strong>temporarily impaired</strong> — stressed, tired, up at 3am with a newborn. Same design serves them.</li>
+        <li><strong>Sophie</strong> (Down syndrome): acronyms and unfamiliar words block her → plain language only; "bureau," "underwriting," "NSF" never appear — clearer for everyone.</li>
+        <li><strong>Yuki</strong> (ADHD): loses focus in dense text → short chunks, one idea per block, visible progress — faster for everyone.</li>
+        <li><strong>Tal</strong> (dyslexia): overlooks information → unambiguous primary actions, instructions that don't disappear — fewer mistakes for everyone.</li>
+        <li>And the <strong>temporarily impaired</strong> — stressed, tired, up at 3am with a newborn. That's most of our applicants on a bad day.</li>
       </ul>
       <aside class="notes">
-        The point isn't the personas as trivia — it's that they're how I'd decide what
-        goes on that screen. What we own: everything around the iframe (title, focus
-        handoff, explanation, fallback). What Flinks owns: the widget interior — they
-        ship a11y fixes (screen-reader support, Oct 2026), so the posture is hands-on
-        audit plus partnership, not complaint. I've already reviewed their demo markup;
-        findings are specific.
+        Say it plainly: accessibility here isn't a compliance exercise, it's conversion
+        work on the most sensitive screen in the funnel. If the screen fails Sophie,
+        Yuki or Tal, it's also failing stressed, distracted applicants — and we can
+        measure that in the drop-off at exactly this step. What we own: everything
+        around the iframe (title, focus handoff, explanation, fallback). What Flinks
+        owns: the widget interior — they ship a11y fixes (screen-reader support, Oct
+        2026), so the posture is hands-on audit plus partnership, not complaint. I've
+        already reviewed their demo markup; findings are specific.
       </aside>
     </section>
 
