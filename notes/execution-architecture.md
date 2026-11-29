@@ -28,7 +28,7 @@ never know their neighbors. Moving Flinks to step 3 becomes: new config + one ne
 Order, eligibility, and enablement served from a config/flag system:
 - Change order without deploy → enables the position A/B, graduated rollout, instant
   rollback.
-- Shadow mode is just config: "collect data at step 7 as today, *also* score in
+- Backtest is just config: "collect data at step 7 as today, *also* score in
   background."
 - Kill switch: if Flinks has a bad day (status.flinks.com incident), flip routing back
   to the current funnel in one config change.
@@ -62,7 +62,7 @@ blocking it.
    telemetry. No behavior change; makes every later read trustworthy.
 2. **Orchestration refactor, dark** — routing behind a flag, order identical. The risky
    structural change ships with zero user impact.
-3. **Shadow-mode plumbing** — background re-scoring using data already collected at
+3. **Backtest plumbing** — background re-scoring using data already collected at
    step 7 (near-zero UX cost; validates data lift — see hypothesis work).
 4. **Position A/B in a limited market** — config-driven, guardrails armed.
 5. **Staged rollout** behind the same config, with the staged measurement plan.
@@ -98,6 +98,6 @@ Modularity first; resume capability when the foundation earns it.
 
 "My first question wouldn't be 'how do we move the step' — it's 'how is our funnel
 wired.' If step order is configuration over server-side state, this becomes a
-low-risk, reversible experiment: instrument, decouple, shadow-test the data, A/B the
+low-risk, reversible experiment: instrument, decouple, backtest the data, A/B the
 position, rollout by config. If steps are coupled page chains, step one is fixing that
 — and I'd say so, because that's where the delivery risk actually lives."

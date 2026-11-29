@@ -23,7 +23,7 @@ Benjie as they landed.
   (FinRegLab, NBER "Invisible Primes", BIS); funnel-friction stats (FCAC); cohort
   measurement timelines (FPD/vintage norms). Sources cited in each file.
 - **Analysis & critique** — the "holes and counterpoints" review of Benjie's initial
-  reactions (relocation-not-addition framing, the shadow-mode decomposition of the
+  reactions (relocation-not-addition framing, the backtest decomposition of the
   experiment, break-even model sketch), the funnel-state design proposal, the
   question-by-question coverage audit of the case study's asks.
 - **Synthesis & bookkeeping** — transcribing the user-flow diagram to mermaid, a11y

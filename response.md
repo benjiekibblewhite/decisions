@@ -13,7 +13,7 @@ the brief; what's mine is noted in §6._
   architecture anyway. If it's missing, build it first; if the org won't fund that, we
   can still ship — but I'd flag the delivery risk and say plainly that it makes me
   nervous about the initiative's future.
-- **Validate before broader rollout:** (1) shadow mode — re-score recent approved
+- **Validate before broader rollout:** (1) a backtest — re-score recent approved
   applicants with cash-flow data in the background, change nothing, and see if the data
   actually buys better decisions; the current flow already collects this data, so we can
   start now at zero customer impact; (2) how the funnel is built today; (3) whether a
@@ -44,7 +44,7 @@ the brief; what's mine is noted in §6._
 ## 3. Execution Strategy
 
 - **Order of work:** instrumentation → server-side state schema (co-authored with
-  back-end, early priority) → modular config-driven funnel shipped dark → shadow-mode
+  back-end, early priority) → modular config-driven funnel shipped dark → backtest
   plumbing → position A/B in a limited market → staged rollout by config. **Defer:**
   resume UX, any custom-API direction, anything past Cash Flow Preview v1.
 - **Safe to test:** applicants pin to a funnel version at entry (in-flight users finish

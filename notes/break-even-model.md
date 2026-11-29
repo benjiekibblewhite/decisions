@@ -55,15 +55,15 @@ Break-even intuition: with ~$12k loans, a **0.1 pt charge-off-rate reduction on 
 remaining ~7,700 funded loans/mo ≈ $92k/mo** of loss avoided — against the margin lost
 from ~230 fewer loans. The bar for the data to clear is *low*; the real question is
 whether Flinks' data actually delivers the lift in Fig's segment — **which is exactly
-what shadow mode measures before any customer faces the friction.**
+what backtest measures before any customer faces the friction.**
 
 ## How this frames the recommendation (either way)
 
 - **If pursuing:** the model says the bar is low, but we don't assume the lift — we
-  measure it in shadow mode first, and we cap downside with the A/B + guardrails.
+  measure it in a backtest first, and we cap downside with the A/B + guardrails.
 - **If deferring:** the model says the math could work, but the *inputs are
   unvalidated* for Fig's Canadian near-prime segment and the consent UX is about to
-  change under Bill C-69 — so buy information cheaply first (shadow mode) rather than
+  change under Bill C-69 — so buy information cheaply first (backtest) rather than
   moving the funnel.
 
 Either stance uses the same model; they differ on sequencing, not on economics.

@@ -13,9 +13,12 @@ values are owned by data/commercial stakeholders.
 
 ## Sub-hypotheses (each falsifiable on its own)
 
-**Shadow mode, in plain terms:** Fig's current flow already connects Flinks after the
+**Backtest, in plain terms:** *(renamed from "shadow mode" at Benjie's call, 2026-11-29 —
+it's not a live mode, it's a static analysis: the industry term for re-scoring past
+applicants against what actually happened is a backtest, and it'll land better with the
+Risk side.)* Fig's current flow already connects Flinks after the
 offer, so cash-flow data on approved applicants is *already being collected today*.
-Shadow mode means: for a sample of those applicants, the data team also scores them
+Backtest means: for a sample of those applicants, the data team also scores them
 using cash-flow features **in the background and changes nothing** — no different offer,
 no moved step, nothing the customer can see. Then compare: "what decision *would* we
 have made with the cash-flow data?" vs "what did we actually make?" If the answers
@@ -27,7 +30,7 @@ instrumentation/events already in the plan. (Benjie: interesting and worth raisi
 the data team; explicitly **not** a front-end implementation concern.)
 
 - **H1:** Cash-flow features measurably improve decision quality over bureau-only.
-  Measured in shadow mode — collect the data where it's already collected today, score
+  Measured in a backtest — collect the data where it's already collected today, score
   in the background, change nothing for the customer; compare what decisions *would
   have been* against what they were. Validated on decision-divergence first, then on
   vintage outcomes.

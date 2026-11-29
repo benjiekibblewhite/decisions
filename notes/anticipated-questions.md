@@ -37,7 +37,7 @@ the modular funnel, my "yes" gets riskier. I still say yes in that case, but I s
 with the risk named out loud. If I'm honest, that's the part of my recommendation I'd
 most expect to be negotiated.
 
-**"Isn't shadow mode just asking for permission to do nothing?"**
+**"Isn't backtest just asking for permission to do nothing?"**
 No — it's the cheapest possible falsification of the core assumption. The current flow
 already collects the data post-offer; re-scoring in the background costs almost nothing
 and zero customer impact. If it shows no lift, we've saved the entire initiative's
@@ -104,7 +104,7 @@ privacy promise.
 I'd want data/commercial to own that number — it's a business judgment. What I can
 contribute is the break-even structure: a roughly 0.1-point improvement in loss rate
 on funded volume pays for about a point of funnel drop at typical loan sizes. The bar
-for the data to clear is low — which is why shadow mode is such a cheap first test.
+for the data to clear is low — which is why backtest is such a cheap first test.
 
 **"How long until you know if it worked?"**
 Staged. Funnel metrics in 4–8 weeks, spanning at least one payday cycle — loan demand
@@ -120,7 +120,7 @@ that shifts *who* gets approved moves twelve-month loss even at equal per-borrow
 ## Leadership & process
 
 **"Risk wants this, Product is worried about conversion. Who's right?"**
-Both, potentially — and that's the point of decomposing it. Shadow mode tells us if
+Both, potentially — and that's the point of decomposing it. Backtest tells us if
 Risk's premise is true without costing Product anything. The position A/B tells us if
 Product's fear is real without changing underwriting. Most stakeholder conflicts
 collapse when you separate what they're each actually claiming. And if they still

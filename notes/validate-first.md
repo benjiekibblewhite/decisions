@@ -2,12 +2,12 @@
 
 > Consolidated ordered list (2026-11-26), answering case-study §1: "What would you want
 > to learn or validate before committing to a broader rollout?" Sources: Benjie's
-> rulings + research notes; ordering endorsed with shadow mode first (Benjie).
+> rulings + research notes; ordering endorsed with backtest first (Benjie).
 > Distinct from the recommendation itself — this list serves *any* stance.
 
 ## Tier 1 — cheap, high-information, start immediately
 
-1. **Shadow mode: does cash-flow data actually improve decisions?** Runs on data the
+1. **Backtest: does cash-flow data actually improve decisions?** Runs on data the
    current flow already collects (post-offer Flinks connections) — background re-scoring,
    zero customer impact, zero front-end work. Owned by data/Risk; we raise it and
    support instrumentation. If this fails, nothing else on this list matters.
@@ -44,7 +44,7 @@
 
 ## What "validated" looks like
 
-Shadow mode shows lift (Tier 1) + funnel is modular or funded to become so (2) +
+Backtest shows lift (Tier 1) + funnel is modular or funded to become so (2) +
 fallback and trust-copy questions answered (3–4) + thresholds agreed (7) → proceed to
 the A/B with confidence. Anything unresolved in Tier 2 is a named risk in the response,
 not a silent assumption.

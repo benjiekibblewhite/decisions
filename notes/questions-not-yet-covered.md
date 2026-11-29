@@ -9,7 +9,7 @@
 
 - ❌ "Would you pursue the initiative? Why or why not?" — stance deliberately open.
 - ✅ "What would you want to learn or validate before committing to a broader rollout?"
-  Consolidated into one ordered list: `notes/validate-first.md` (shadow mode first, then
+  Consolidated into one ordered list: `notes/validate-first.md` (backtest first, then
   front-end due diligence, then partner/compliance inputs).
 
 ## 2. Customer Experience and Technical Tradeoffs
@@ -34,7 +34,7 @@
 ## 3. Execution Strategy
 
 - 🟡 "What would you build or investigate first, and what would you defer?" — build-first
-  is ✅ (instrument → decouple dark → shadow plumbing → A/B → rollout,
+  is ✅ (instrument → decouple dark → backtest plumbing → A/B → rollout,
   `notes/execution-architecture.md` §5). **Defer: ✅ (Benjie, 2026-11-26):** session-resume
   if it doesn't already exist; the non-negotiable is the modular, configurable funnel —
   flag-driven step order so moving a step is a client-side switch.
@@ -45,7 +45,7 @@
   Engineering and external partners?" — the general mechanism is ✅ (decision map, equal
   participant, surface information). By name:
   - Product / Risk / Compliance: 🟡 covered via decision-map rows (thresholds, fallback,
-    retention, shadow-mode governance).
+    retention, backtest governance).
   - **Operations: ❌ never mentioned.** Detractors explicitly cite "operational impacts";
     support load, manual-review queues, agent tooling for the new flow are all unaddressed.
   - Back-end Engineering: 🟡 only implicitly (server-side state contract, webhook HMAC,

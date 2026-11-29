@@ -27,7 +27,7 @@
    `notes/break-even-model.md`.
 3. **A/B test design has a confound:** if treatment offers change while control's don't,
    outcomes are confounded between the moved step and different underwriting. Fix:
-   **shadow mode** (collect cash-flow data, score in background, change nothing yet).
+   **backtest** (collect cash-flow data, score in background, change nothing yet).
    Separates two bundled questions: (a) does moving the step hurt the funnel? (b) does
    the data improve decisions?
 4. **Blocking on Flinks failure is bigger than an edge case.** Missing cases: unsupported

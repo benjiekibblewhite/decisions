@@ -25,7 +25,7 @@ delinquency curves (30/60/90 DPD, roll rates) at 3–6 months → vintage "known
 - FPD30, % ever 30+ DPD in first 90 days, 30→60 DPD roll rate.
 - For a funnel-order experiment specifically: compare **approved-APR and approval-rate
   mix** between arms — a treatment that shifts applicant mix moves 12-month loss even at
-  equal per-borrower risk. (Important for the confound we flagged: shadow mode.)
+  equal per-borrower risk. (Important for the confound we flagged: backtest.)
 
 ## 3. A/B testing norms with slow-maturing outcomes
 

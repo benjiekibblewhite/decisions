@@ -10,7 +10,7 @@
    job is to determine what we need to validate before committing, reduce risk, and
    manage the customer experience. The research is still useful to demonstrate business
    understanding is part of my thinking.
-3. **Shadow mode:** Asked for a fuller explanation (see assistant's reply). Strong
+3. **Backtest:** Asked for a fuller explanation (see assistant's reply). Strong
    personal approval for *clean* experiments — has often pushed back on experiments that
    change too many things. Draft hypothesis: *"Improving underwriting precision by
    gaining cash-flow data before we make an offer is worth the increased friction of
