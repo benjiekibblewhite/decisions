@@ -89,8 +89,8 @@
       <ul>
         <li><strong>Why I'd pursue it:</strong> better pricing decisions, a "Guaranteed APR" promise we can actually keep, and we can verify the connected account belongs to the applicant at decision time.</li>
         <li><strong>The condition:</strong> a modular funnel where step order comes from config, backed by server-side state. Funnels are the part of the product we change most often, so I want this architecture whether or not this initiative ships.</li>
-        <li><strong>If the org won't fund that work:</strong> we can still ship the change, but I'd say clearly that we're taking on delivery risk without buying the thing that makes it safe.</li>
-        <li><strong>One thing we can start this week, for free:</strong> shadow mode. The current flow already collects cash-flow data after the offer. Score recent approved applicants with it in the background, change nothing, and see if the data actually improves decisions. If it doesn't, we know before a single customer feels any friction.</li>
+        <li><strong>If the org won't fund that work:</strong> we can still ship the change, but I'd say clearly that we're taking on delivery risk without building a safer foundation that helps us do further experimentation later.</li>
+        <li><strong>One thing we can do immediately, if we haven't already:</strong> The current flow already collects cash-flow data after the offer. Score recent approved applicants with it in the background, change nothing, and see if the data actually improves decisions. If it doesn't, we know before a single customer feels any friction.</li>
       </ul>
       <aside class="notes">
         Conditional, not hedged — the condition is work I'd argue for anyway. Shadow
@@ -102,7 +102,7 @@
 
     <section>
       <p class="kicker">The frame</p>
-      <h2>Two things shape everything else.</h2>
+      <h2>Two sides.</h2>
       <div class="twocol">
         <div class="panel">
           <h3>The human side</h3>
@@ -110,7 +110,7 @@
         </div>
         <div class="panel">
           <h3>The technical side</h3>
-          <p>If the funnel is configurable, this is a reversible experiment — we can turn it on, measure it honestly, and turn it back off. And we get that same capability for every future experiment.</p>
+          <p>A configurable funnel makes it easier to reverse this — we can turn it on, measure it honestly, and turn it back off. And we get that same capability for every future experiment. Also, a user should be able to leave, consider their options, and come back without losing progress.</p>
         </div>
       </div>
       <p class="bigline">The technical foundation is what makes the human ask safe to make.</p>
@@ -125,7 +125,7 @@
       <p class="kicker">User perspective 1/3</p>
       <h2>The screen where we ask has to earn it.</h2>
       <p class="quote">"Connect my bank account? Directly? With my username and password??"</p>
-      <p>That's what we're asking for, from someone who hasn't decided to trust us yet. So the screen right before the connection is the most important one in the funnel. It needs to cover:</p>
+      <p>That's what we're asking for, from someone who hasn't decided to trust us yet. Currently, a user has already decided to accept an offer, so trust is implied. In this new version, the screen right before the connection is the most important change in the funnel. It needs to cover:</p>
       <ul>
         <li><strong>Security:</strong> what protects them — encrypted, read-only, nobody can move money.</li>
         <li><strong>Privacy:</strong> exactly what we do with the data, and what happens to it if they don't proceed.</li>
@@ -145,8 +145,8 @@
       <p class="kicker">User perspective 2/3</p>
       <h2>States and edge cases I'd design for.</h2>
       <ul>
-        <li><strong>Waiting:</strong> response times will vary. After a set wait we tell them we're processing their options, and they can leave the screen open or get an email when offers are ready.</li>
-        <li><strong>Failure:</strong> every Flinks error maps to something useful — retry, save-and-resume, or another path forward. Nobody hits a wall.</li>
+        <li><strong>Waiting:</strong> response times may vary. After a set waiting time we tell them we're processing their options, and they can leave the screen open or get an email when offers are ready.</li>
+        <li><strong>Failure:</strong> every Flinks error maps to something useful for the user— retry, save-and-resume, or another path forward. No one should hit a wall.</li>
         <li><strong>Incomplete data or an unsupported bank:</strong> offer them a bureau-only offer instead. I'd avoid manual statement upload — from my ID-verification work, uploaded documents are far more fraud-prone than live capture, and AI-falsified statements are getting easier to produce.</li>
         <li><strong>Declined after connecting:</strong> the bureau pre-check runs first, so nobody shares their bank details for nothing.</li>
       </ul>
@@ -184,12 +184,12 @@
 
     <section>
       <p class="kicker">Technical perspective</p>
-      <h2>A funnel where step order is configuration.</h2>
+      <h2>A funnel where step order is configurable.</h2>
       <ul>
         <li>Steps are decoupled components that declare what they need and what they produce. Order lives in remote config — moving a step is a config change, not a refactor.</li>
         <li>Server state stores <strong>facts</strong> — completed steps and their outputs, plus a pinned version. Where a user is in the funnel is always computed from that, never stored.</li>
         <li><strong>Version pinning:</strong> an in-flight applicant finishes the funnel they started. Config changes only affect new applicants. That protects consent and keeps experiment cohorts clean.</li>
-        <li>When we do retire an old version, returning users get a welcome-back message and we auto-fill everything that's still valid — they only redo what's genuinely new.</li>
+        <li>When we do retire an old version, returning users get a welcome-back message and we try to auto-fill everything that's still valid — they only redo what's genuinely new.</li>
         <li>And this pays forward: funnels are where we iterate most. A configurable funnel makes this experiment cheap, and every experiment after it.</li>
       </ul>
       <p class="muted">There's a working React prototype of this built for the discussion — config swap, resume, version pinning, restart UX.</p>
@@ -209,7 +209,7 @@
       <h2>Clean hypotheses, explicit stop rules.</h2>
       <ul>
         <li><strong>H1:</strong> does cash-flow data improve decisions over bureau-only? Measured in shadow mode. <strong>H2:</strong> does moving the step cost funnel? Measured by A/B'ing position only, offers identical. We never bundle the two — a bundled result tells us nothing.</li>
-        <li><strong>What we monitor:</strong> drop-off at the bank-link step, <em>net</em> end-to-end conversion (the step is relocated, so step-level numbers overstate the cost), Flinks error rates and uptime, time-to-fund. Later: first-payment default and vintage curves — a defensible read at about 12 months.</li>
+        <li><strong>What we monitor:</strong> drop-off at the bank-link step, <em>net</em> end-to-end conversion (the step is relocated, so step-level numbers overstate the cost), Flinks error rates and uptime, time-to-fund</li><li><strong>Later:</strong> first-payment default and vintage curves — a defensible read at about 12 months.</li>
       </ul>
       <div class="stop-go">
         <div class="panel stop"><h3>Stop</h3><p>Error rates breach threshold — kill-switch. Conversion loss beyond break-even.</p></div>
