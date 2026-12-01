@@ -3,9 +3,9 @@
 > For case-study §6: "How did you use AI while preparing? What parts of your
 > recommendation reflect your own judgment? How might you use AI when designing,
 > building or evaluating this experience?"
-> Reconstructed from the session history on 2026-11-28; **Benjie should review for
-> honesty before the interview** — "what reflects your own judgment" is a graded
-> question.
+> Reconstructed from the session history on 2026-11-28; **updated 2026-12-01** to
+> cover the full history. **Benjie should review for honesty before the interview** —
+> "what reflects your own judgment" is a graded question.
 
 ## The setup
 
@@ -63,6 +63,40 @@ Every position, ruling, and correction. Specifically:
   (dependencies, consent, cohort purity); the design was revised to version pinning.
 - An early regulatory note (Bill C-69) was superseded by deeper research (CDBA/Bill
   C-15) — corrected in the notes with the source.
+- Drafted slide-deck copy that read as AI-generated (slogan fragments, triads, "X not
+  Y" constructions) — Benjie called it out as a bad tell; the deck was rewritten
+  plainer and he made his own edits on top.
+- Gave a wrong link for the Flinks demo a second time during the a11y work — Benjie
+  pulled the real markup himself and handed it over for analysis.
+
+## Update 2026-12-01 — the full history, added after a session review
+
+Since the first version of this log (2026-11-28), AI also did:
+
+- **Renamed "shadow mode" to "backtest"** across the repo, at Benjie's call — his
+  reasoning: it's not a live mode, it's a static analysis, and the industry term will
+  land better with Risk.
+- **Built the React demo** (`demo/`) — modular funnel steps, config-driven step order,
+  server-state simulation with resume — and fixed its type errors after Benjie
+  reported them.
+- **Security review of the demo** (`notes/security-review-demo.md`), rated for
+  production; produced the PII checklist now at `response/appendix-b-security.md`,
+  and applied the 24h TTL fix in the demo.
+- **Drafted the slide deck** (`slides.html`, reveal.js, Fig palette) per Benjie's
+  early request, iterated on his feedback, then rewrote it plainer after his style
+  critique. He later decided not to use slides; the deck was deleted at his
+  direction.
+- **Drafted `notes/anticipated-questions.md`** — interview rehearsal questions,
+  ranked, with the hard ones flagged.
+- **Explained vintage curves** when Benjie asked, feeding the cohort-timeline
+  correction in the success-criteria work.
+- **Reviewed Benjie's own rewrite of the response** (written on another machine,
+  pulled in via git) against the brief's graded areas — flagged the missing
+  leadership/AI sections and the 30-90-day cohort-timing nit. Benjie kept the rewrite
+  as the spine and directed the reorganization into `response/` instead.
+- **Reorganized the deliverable** into `response/` per his instruction and drafted
+  the six section documents there in his voice, from the notes; he will rewrite them
+  further himself.
 
 ## How AI would be used building this for real (§6, part 3)
 

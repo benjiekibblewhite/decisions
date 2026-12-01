@@ -24,3 +24,13 @@
   - **Guardrails on our third party.** Flinks error rates and uptime. If they have a bad day, our funnel shouldn't. Above a certain threshold during the experiment, we could fall back to the later-connection funnel, and still present users with offers today. If their stability is unacceptable, it might cause us to reconsider this change. It's easier to get an already converted user to return, than a new one.
   - **Follow the cohort.** The point of this change is better customers. Part of measuring the long-term success will also be observing the user behaviour over longer times (30-90 days). 
   - **Decision rules.** Stop if error rates breach the threshold. Stop if conversion loss exceeds the break-even number (that threshold is owned by data/commercial - we own measuring against it). Continue otherwise. Adjust when it's close: if users drop at the *explanation* step rather than the connection itself, the pitch is the problem, not the step - iterate on the benefit positioning.
+
+## Working with others
+
+- I am an equal participant in the decisions that affect what I build, even when the final call isn't mine. My job is to surface information that helps people make holistic decisions - including technical information that might favour someone else's position.
+- When stakeholders have different priorities, I dig into why. Open, non-judgemental questions, asked the same way on both sides, usually get to a solution that meets both needs - or a trade-off we can accept consciously.
+- When a decision is unresolved, I help make it cheap to decide. With AI, exploring both directions of a policy decision in detail costs almost nothing, so the team can spend its energy on the choice itself.
+
+---
+
+*The detail behind each section of the brief lives in this folder: `01-recommendation.md`, `02-customer-experience.md`, `03-execution-strategy.md`, `04-success-criteria.md`, `05-leadership-alignment.md`, `06-ai-usage.md`, plus the break-even model and appendices.*

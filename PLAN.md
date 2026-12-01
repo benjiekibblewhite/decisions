@@ -2,17 +2,12 @@
 
 ## The deliverables
 
-Three artifacts, one interview:
+Two artifacts, one interview:
 
-1. **Written response** — ~1 page, 5–7 bullets under clear headings, covering the 6 sections in `case-study.md`. Short and sharp; it frames the discussion, it doesn't win the interview by itself.
-2. **Slide deck** (optional per the brief, but we're doing one) — an HTML deck we present and use to structure the discussion. Build it *after* `response.md` is locked so slide content is final.
-3. **The 60-minute discussion** — this is where the decision gets made. Prep depth behind every bullet: states, tradeoffs, metrics, stories.
+1. **Written response** — the `response/` folder: `response.md` (Benjie's own rewrite, the one-page summary) plus one document per section of the brief (`01`-`06`), the break-even model, and two appendices (funnel state design, security/PII). Benjie will polish the section documents further in his own voice.
+2. **The 60-minute discussion** — this is where the decision gets made. Prep depth behind every bullet: states, tradeoffs, metrics, stories.
 
-## Deck decisions (made)
-
-- **Tech**: reveal.js in a single self-contained HTML file (`slides.html`), vendored locally (no CDN) so it works offline. No build step; opens in any browser.
-- **Branding**: Fig palette pulled from fig.ca — deep green `#083633`, sand `#F7F7EB`, mint `#7AF0D4`, teal `#005151`, orange accent `#E3522B`. Logo saved at `assets/fig-logo.svg` (uses `currentColor`, so it's recolorable via CSS). Custom theme CSS; elegant serif headings + clean sans body.
-- **Shape**: ~10 slides — title, agenda, scenario recap, then roughly one per case-study section, closing on a discussion prompt. Speaker notes included.
+**Slides: dropped (2026-12-01).** An HTML/reveal.js deck was built, iterated, and rewritten plainer, but Benjie decided not to use it; `slides.html` and the vendored reveal assets were deleted.
 
 ## Integration decisions (made)
 
@@ -48,7 +43,8 @@ Three artifacts, one interview:
 
 - `case-study.md` — transcribed source (done)
 - `PLAN.md` — this file
-- `response.md` — the written deliverable (the thing we hand over)
+- `response/` — the written deliverable: `response.md` summary, `01`-`06` section documents, `break-even-model.md`, appendices
+- `demo/` — React prototype of the modular, resumable funnel
 - `notes/` — working material: discussion bank, AI usage log, rehearsal Q&A
 
 ## Open questions
