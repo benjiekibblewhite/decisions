@@ -20,7 +20,11 @@ That makes the screen immediately before the connection the most important scree
 
 ## Accessibility
 
-Accessibility here is more than "can blind people use it." The WCAG/COGA personas are a useful frame for this screen specifically: Sophie has Down syndrome and struggles with jargon. Yuki has ADHD and loses the thread in dense text. Tal has dyslexia and needs unambiguous buttons. Gopal has dementia and can't recognize non-standard icons. Maria has memory loss - so the flow shouldn't rely on her remembering what she entered two steps ago.
+Accessibility here is more than "can blind people use it."
+
+**Language is part of accessibility.** How we word things matters as much as how the page is built. Plain language, grade 6-8 reading level. Short sentences, active voice, "we" and "you." Numbers written out. No acronyms or internal terms - Sophie shouldn't have to decode "bureau" or "underwriting" to understand what we're asking of her. And we test readability, not just correctness - a screen can be factually accurate and still inaccessible.
+
+The WCAG/COGA personas are a useful frame for this screen specifically: Sophie has Down syndrome and struggles with jargon. Yuki has ADHD and loses the thread in dense text. Tal has dyslexia and needs unambiguous buttons. Gopal has dementia and can't recognize non-standard icons. Maria has memory loss - so the flow shouldn't rely on her remembering what she entered two steps ago.
 
 Designing for them helps everyone, including the temporarily disabled: stressed, tired, hungry, the parent of a newborn at 3am. Our average applicant isn't disabled, but our average applicant on a bad day benefits from the same design.
 
