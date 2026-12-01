@@ -1630,3 +1630,70 @@ Thank you. Please include, in notes, our entire conversation history, then commi
 ## 215. **Assistant** (2026-12-01 12:01)
 
 Let me inspect the session log format first, then extract a readable transcript.
+
+## 216. **Assistant** (2026-12-01 12:02)
+
+Clean transcript. Now committing and pushing.
+
+## 217. **Assistant** (2026-12-01 12:02)
+
+The push failed — no GitHub credentials available for HTTPS. Let me check what auth options exist.
+
+## 218. **Benjie** (2026-12-01 12:03)
+
+Let me push then. 
+
+The AI usage document is a bit inaccurate. There are a few important contributions and decisions that you made, that I accepted. Especially around measurement. Review our history again, and include a section on what AI contributed that I accepted.
+
+## 219. **Assistant** (2026-12-01 12:04)
+
+Reviewing the history to identify adopted AI contributions, and restoring the remote URL so your push works the way it did before.
+
+## 220. **Assistant** (2026-12-01 12:04)
+
+The response deliverable (`06-ai-usage.md`) makes the same claim, so it needs the same honesty — adding a short paragraph there in your voice:
+
+## 221. **Assistant** (2026-12-01 12:04)
+
+Committed (`cfe7efe`). I restored the remote URL to HTTPS, so your push should work as it did before — `git push origin main` when you're ready.
+
+What was added:
+
+**`notes/ai-usage-log.md`** — new section "What AI contributed that Benjie accepted," drawn from the history. The measurement ideas lead, since those are the most important:
+
+- The backtest itself — my proposal for validating the data lift by re-scoring past applicants in the background, which you promoted to the top of the validate-first list and renamed.
+- The net-conversion framing — relocated, not added, so gross step drop-off overstates the real cost.
+- The break-even model structure — built after research confirmed no published model exists.
+- The staged measurement timeline — payday-cycle funnel window, FPD30 guardrails at 30-90 days, the ~12-month vintage read, plus pre-registered stopping rules; including the correction to your 30-90 day shorthand after the vintage-curves explanation.
+- Execution items too: version pinning/drain/restart mechanics and the failure-handling architecture, both adopted after your pushback.
+
+**`response/06-ai-usage.md`** — same correction in the deliverable, in your voice, since it previously claimed every position was your judgment. One short paragraph acknowledging the adopted measurement contributions: "credit where it's due."
+
+If any of the attributions don't match how you remember it, tell me and I'll adjust — you're the one who has to stand behind this in the room.
+
+## 222. **Benjie** (2026-12-01 13:49)
+
+Last thing: Let's convert the demo to typescript. Add types, especially for the session state - easier to demo that schema
+
+## 223. **Assistant** (2026-12-01 13:50)
+
+The demo is small and well-structured — clean conversion. I'll make the session-state schema a first-class `types.ts` (the contract the demo argues for), convert everything, and verify with a strict typecheck plus build.
+
+## 224. **Assistant** (2026-12-01 13:51)
+
+Done, committed (`8f947f2`). Strict typecheck passes and `npm run build` (now `tsc --noEmit && vite build`) succeeds.
+
+The centrepiece is `demo/src/types.ts` — the session schema as types, which makes the demo's argument readable at a glance:
+
+- **`SessionState`** — what the "server" holds: `pinnedConfig`, `completed` (a `Partial<Record<StepId, StepCompletion>>`), `restarted`, `startedAt`. Position is derived, never stored — the type makes that visible since there's no position field.
+- **`StepCompletion`** — a fact: `stepVersion`, `output`, `at`.
+- **`StepDefinition`** — a discriminated union on `kind` (`form | action | flinks | offer | decision`), so narrowing in `StepScreen` is now type-checked: `fields` only exists on form steps, `output`/`actionLabel` on action steps.
+- **`FlowConfig` / `FlowVersionId` / `SessionRecord`** — the config shape and the persistence envelope (with the TTL retention note).
+
+Everything else converted to match: engine, configs, registry, state service (with an `isSessionRecord` runtime guard on load), App, both components, and entry. One small cleanup: the unused `sunset` state variable in App was dropped since `noUnusedLocals` flags it. `jsconfig.json` is gone, replaced by a strict `tsconfig.json`.
+
+README updated to point at the `.ts` files and name `types.ts` as the schema. Ready to push whenever you are.
+
+## 225. **Benjie** (2026-12-01 13:51)
+
+update our chat transcript file, commit, and push.
