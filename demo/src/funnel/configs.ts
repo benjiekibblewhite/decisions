@@ -1,6 +1,8 @@
 // Flow versions: step order is pure config. The engine never hardcodes it.
 
-export const FLOW_CONFIGS = {
+import type { FlowConfig, FlowVersionId } from "../types";
+
+export const FLOW_CONFIGS: Record<FlowVersionId, FlowConfig> = {
   v1: {
     id: "v1",
     label: "v1 — current flow (Flinks later)",

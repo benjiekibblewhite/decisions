@@ -1,8 +1,18 @@
-import React from "react";
-import { FLOW_CONFIGS } from "../funnel/configs.js";
+import { FLOW_CONFIGS } from "../funnel/configs";
+import type { FlowVersionId, SessionState } from "../types";
 
 // The harness: deliberately outside the "product". This is the remote-config /
 // experimentation surface the demo is arguing for.
+
+interface ControlPanelProps {
+  platformVersionId: FlowVersionId;
+  setPlatformVersionId: (id: FlowVersionId) => void;
+  session: SessionState | null;
+  onNewApplicant: () => void;
+  onSunset: () => void;
+  sunsetLabel: string | null;
+  onReset: () => void;
+}
 
 export default function ControlPanel({
   platformVersionId,
@@ -12,11 +22,13 @@ export default function ControlPanel({
   onSunset,
   sunsetLabel,
   onReset,
-}) {
+}: ControlPanelProps) {
   return (
     <aside className="panel" aria-label="Demo harness">
       <h2>Demo harness</h2>
-      <p className="panel-note">Not part of the product — this is the remote config.</p>
+      <p className="panel-note">
+        Not part of the product — this is the remote config.
+      </p>
 
       <fieldset>
         <legend>Platform flow version (affects new applicants only)</legend>

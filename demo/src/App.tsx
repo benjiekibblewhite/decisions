@@ -1,16 +1,25 @@
-import React, { useEffect, useState } from "react";
-import { FLOW_CONFIGS } from "./funnel/configs.js";
-import { STEPS } from "./funnel/registry.js";
-import { nextStepId, carryForwardOnRestart } from "./funnel/engine.js";
-import { loadSession, saveSession, clearSession } from "./state/service.js";
-import StepScreen from "./components/StepScreen.jsx";
-import ControlPanel from "./components/ControlPanel.jsx";
+import { useEffect, useState } from "react";
+import { FLOW_CONFIGS } from "./funnel/configs";
+import { STEPS } from "./funnel/registry";
+import { nextStepId, carryForwardOnRestart } from "./funnel/engine";
+import { loadSession, saveSession, clearSession } from "./state/service";
+import StepScreen from "./components/StepScreen";
+import ControlPanel from "./components/ControlPanel";
+import type {
+  FlowConfig,
+  FlowVersionId,
+  SessionState,
+  StepId,
+  StepOutput,
+} from "./types";
 
 export default function App() {
   // Platform state: which config new sessions get. Simulates remote config.
-  const [platformVersionId, setPlatformVersionId] = useState("v1");
-  const [sunset, setSunset] = useState(null); // { from: "v1", to: "v2" }
-  const [session, setSession] = useState(() => loadSession());
+  const [platformVersionId, setPlatformVersionId] =
+    useState<FlowVersionId>("v1");
+  const [session, setSession] = useState<SessionState | null>(() =>
+    loadSession()
+  );
 
   useEffect(() => {
     if (session) saveSession(session);
@@ -27,14 +36,22 @@ export default function App() {
     });
   };
 
-  const completeStep = (stepId, output) => {
-    setSession((s) => ({
-      ...s,
-      completed: {
-        ...s.completed,
-        [stepId]: { stepVersion: STEPS[stepId].version, output, at: Date.now() },
-      },
-    }));
+  const completeStep = (stepId: StepId, output: StepOutput) => {
+    setSession((s) =>
+      s
+        ? {
+            ...s,
+            completed: {
+              ...s.completed,
+              [stepId]: {
+                stepVersion: STEPS[stepId].version,
+                output,
+                at: Date.now(),
+              },
+            },
+          }
+        : s
+    );
   };
 
   // Sunset: force users on the old version into the new one on return.
@@ -54,20 +71,20 @@ export default function App() {
       completed: carried,
       restarted: true,
     });
-    setSunset(null);
   };
 
-  const config = session?.pinnedConfig;
-  const currentStepId = session ? nextStepId(config, session.completed) : null;
-  const doneCount = session ? Object.keys(session.completed).length : 0;
-  const totalSteps = config ? config.order.length : 0;
+  const currentStepId = session
+    ? nextStepId(session.pinnedConfig, session.completed)
+    : null;
+  const totalSteps = session ? session.pinnedConfig.order.length : 0;
 
   return (
     <div className="layout">
       <header className="topbar">
         <h1>Fig Funnel Demo</h1>
         <p className="tagline">
-          Modular steps · config-driven order · state resumption · version pinning
+          Modular steps · config-driven order · state resumption · version
+          pinning
         </p>
       </header>
 
@@ -87,16 +104,19 @@ export default function App() {
             <div className="card notice" role="status">
               <h2>Welcome back!</h2>
               <p>
-                Our process has changed since you started with us, and we may need
-                you to provide some information again. Everything we still have —
+                Our process has changed since you started with us, and we may
+                need you to provide some information again. Everything we still
+                have —
                 {Object.keys(session.completed).length
-                  ? ` ${Object.keys(session.completed)
+                  ? ` ${(Object.keys(session.completed) as StepId[])
                       .map((id) => STEPS[id].title)
                       .join(", ")} —`
                   : " unfortunately nothing —"}{" "}
                 has been carried over for you.
               </p>
-              <button onClick={() => setSession({ ...session, restarted: false })}>
+              <button
+                onClick={() => setSession({ ...session, restarted: false })}
+              >
                 Got it — continue
               </button>
             </div>
@@ -105,7 +125,7 @@ export default function App() {
           {session && !session.restarted && (
             <>
               <ProgressBar
-                config={config}
+                config={session.pinnedConfig}
                 completed={session.completed}
                 currentStepId={currentStepId}
               />
@@ -123,8 +143,9 @@ export default function App() {
                 </div>
               )}
               <p className="resume-hint">
-                Walk away at any point — refresh this page to simulate coming back
-                later. Your place is restored from (simulated) server state.
+                Walk away at any point — refresh this page to simulate coming
+                back later. Your place is restored from (simulated) server
+                state.
               </p>
             </>
           )}
@@ -158,7 +179,13 @@ export default function App() {
   );
 }
 
-function ProgressBar({ config, completed, currentStepId }) {
+interface ProgressBarProps {
+  config: FlowConfig;
+  completed: SessionState["completed"];
+  currentStepId: StepId | null;
+}
+
+function ProgressBar({ config, completed, currentStepId }: ProgressBarProps) {
   return (
     <ol className="progress">
       {config.order.map((id) => {

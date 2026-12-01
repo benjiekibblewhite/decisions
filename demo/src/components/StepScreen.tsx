@@ -1,9 +1,20 @@
-import React, { useState } from "react";
-import { STEPS } from "../funnel/registry.js";
+import { useState } from "react";
+import { STEPS } from "../funnel/registry";
+import type { SessionState, StepId, StepOutput } from "../types";
 
-export default function StepScreen({ stepId, completed, onComplete }) {
+interface StepScreenProps {
+  stepId: StepId;
+  completed: SessionState["completed"];
+  onComplete: (stepId: StepId, output: StepOutput) => void;
+}
+
+export default function StepScreen({
+  stepId,
+  completed,
+  onComplete,
+}: StepScreenProps) {
   const step = STEPS[stepId];
-  const [form, setForm] = useState({});
+  const [form, setForm] = useState<Record<string, string>>({});
 
   if (step.kind === "offer") {
     const hasCashFlow = !!completed["cash-flow"];
@@ -14,17 +25,22 @@ export default function StepScreen({ stepId, completed, onComplete }) {
         <div className="offer-card">
           <span className="apr">19.99% APR</span>
           <span className="basis">
-            {hasCashFlow
-              ? "Based on bureau + cash flow"
-              : "Based on bureau only"}
+            {hasCashFlow ? "Based on bureau + cash flow" : "Based on bureau only"}
           </span>
         </div>
         <p className="fine-print">
-          Same step, different output — the offer derives its data basis from what
-          exists in the completed-set when it's reached. Nothing about the step
-          itself changed position.
+          Same step, different output — the offer derives its data basis from
+          what exists in the completed-set when it's reached. Nothing about the
+          step itself changed position.
         </p>
-        <button onClick={() => onComplete(stepId, { apr: "19.99%", basis: hasCashFlow ? "bureau+cashflow" : "bureau" })}>
+        <button
+          onClick={() =>
+            onComplete(stepId, {
+              apr: "19.99%",
+              basis: hasCashFlow ? "bureau+cashflow" : "bureau",
+            })
+          }
+        >
           Accept offer
         </button>
       </div>
@@ -36,7 +52,11 @@ export default function StepScreen({ stepId, completed, onComplete }) {
       <div className="card step">
         <h2>{step.title}</h2>
         <p className="subtitle">{step.subtitle}</p>
-        <div className="fake-widget" role="group" aria-label="Simulated Flinks Connect widget">
+        <div
+          className="fake-widget"
+          role="group"
+          aria-label="Simulated Flinks Connect widget"
+        >
           <p className="widget-header">Flinks Connect (simulated)</p>
           <select defaultValue="bmo" aria-label="Choose your institution">
             <option value="bmo">BMO</option>
@@ -46,7 +66,10 @@ export default function StepScreen({ stepId, completed, onComplete }) {
           </select>
           <button
             onClick={() =>
-              onComplete(stepId, { loginId: "sim-login-123", institution: "bmo" })
+              onComplete(stepId, {
+                loginId: "sim-login-123",
+                institution: "bmo",
+              })
             }
           >
             Connect my bank
@@ -106,8 +129,8 @@ export default function StepScreen({ stepId, completed, onComplete }) {
     <div className="card step">
       <h2>{step.title}</h2>
       <p className="subtitle">{step.subtitle}</p>
-      <button onClick={() => onComplete(stepId, step.output ?? { done: true })}>
-        {step.actionLabel ?? "Continue"}
+      <button onClick={() => onComplete(stepId, step.output)}>
+        {step.actionLabel}
       </button>
     </div>
   );

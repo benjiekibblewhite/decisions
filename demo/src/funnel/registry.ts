@@ -1,7 +1,9 @@
 // The step registry: steps are self-contained and declare what they produce.
 // Nothing here knows anything about ordering.
 
-export const STEPS = {
+import type { StepDefinition, StepId } from "../types";
+
+export const STEPS: Record<StepId, StepDefinition> = {
   "personal-info": {
     version: 1,
     title: "Start Prequalification",

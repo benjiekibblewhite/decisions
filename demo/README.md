@@ -13,12 +13,14 @@ npm run dev
 
 ## What it demonstrates
 
-1. **Config-driven step order** — `src/funnel/configs.js` holds two flow versions
+1. **Config-driven step order** — `src/funnel/configs.ts` holds two flow versions
    (v1: Flinks late; v2: Flinks early). The engine derives everything from config;
    reordering is a config change, not a refactor.
 2. **Derived position, stored facts** — the "server" (localStorage stand-in,
-   `src/state/service.js`) holds only the completed-set + outputs + the pinned
-   config. `nextStep` is computed, never stored (`src/funnel/engine.js`).
+   `src/state/service.ts`) holds only the completed-set + outputs + the pinned
+   config. `nextStepId` is computed, never stored (`src/funnel/engine.ts`).
+   The session schema is typed in `src/types.ts` — `SessionState` is the contract
+   the demo argues for.
 3. **State resumption** — refresh the page mid-flow; the applicant resumes at the
    derived position. Same mechanism would power server-side resume + reminder
    emails in production.
