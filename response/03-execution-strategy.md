@@ -18,11 +18,11 @@ Not "how do we move the step." If the funnel is a router over decoupled steps, m
 - Users belong to the funnel version they started; version changes affect new entrants only. Old versions keep serving their cohort until it drains, with an explicit restart path (and auto-fill of anything we still hold) for stragglers.
 - Detail in `appendix-a-funnel-state.md`.
 
-**An important nuance on priorities:** I'd defer the resume *feature* if it doesn't exist yet, but not the state *schema*. Locking down the server-side contract is an early priority - it's cheapest to get right before multiple consumers depend on it, and it unblocks ops visibility, notifications, and the delayed-response design later.
+**An important nuance on priorities:** I'd defer the resume _feature_ if it doesn't exist yet, but not the state _schema_. Locking down the server-side contract is an early priority - it's cheapest to get right before multiple consumers depend on it, and it unblocks ops visibility, notifications, and the delayed-response design later.
 
 ## Build order
 
-1. **Instrumentation first.** Step-level analytics and Flinks error telemetry. No behaviour change - it makes every later measurement trustworthy.
+1. **Instrumentation first.** If not already present, analytics for each step and Flinks error telemetry. No behaviour changes, we just want a reliable baseline.
 2. **Orchestration refactor, dark.** The new routing ships behind a flag with identical order. The risky structural change lands with zero user impact. Never ship a structural change and a behaviour change in the same release.
 3. **Backtest plumbing.** Background re-scoring using data already collected at step 7. Validates the data lift before any customer feels friction.
 4. **Position A/B in a limited market.** Config-driven, guardrails armed.

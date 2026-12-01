@@ -17,9 +17,11 @@ Some substantive ideas originated with the AI and I adopted them after review, m
 
 AI was wrong a few times in ways that mattered - it linked to a demo that doesn't exist, cited a persona that doesn't exist, and proposed a design I had to push back on. I caught each one because I checked. That's the job.
 
-## How I'd use AI building this for real
+## How we can use AI building this for real
 
-- Parallel implementation plans for both directions of an unresolved policy decision - the cost of exploring multiple approaches is nearly zero, so decide on evidence.
+(Beyond just having the tool write the code)
+
+- Parallel implementation plans for both directions of an unresolved policy decision - the cost of exploring multiple approaches is vastly decreased, so decide on evidence.
 - Drafting variants of the consent/explanation copy and running readability checks against them.
 - Generating test matrices and synthetic sessions against the state machine - forced restarts, version sunsets, error paths.
 - Scaffolding prototypes like the demo, fast enough that throwing one away costs nothing.
