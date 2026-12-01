@@ -54,6 +54,51 @@ Every position, ruling, and correction. Specifically:
 - **The experiment philosophy** — clean experiments, one variable at a time, explicit
   continue/adjust/stop rules.
 
+## What AI contributed that Benjie accepted
+
+The rulings are all Benjie's, but several substantive ideas in the final material
+originated with the AI and were adopted after review. He accepted them because they
+survived his scrutiny — and each one he pressure-tested, renamed, or refined before
+making it his own. The measurement ideas are the most important:
+
+- **The backtest itself (measurement).** The idea of validating the cash-flow lift by
+  re-scoring past applicants in the background — no customer-facing change, compare
+  what we *would* have decided against what we did — came from the AI, as the way to
+  decompose the experiment into falsifiable pieces (H1: the data improves decisions;
+  H2: moving the step has a bounded funnel cost). Benjie's reaction: this is something
+  the team can start **right now**, before any front-end work — and he promoted it to
+  the top of the validate-first list. He renamed it ("shadow mode" → backtest) because
+  the industry term would land better with Risk, but the substance is AI's proposal
+  that he adopted.
+- **The net-conversion framing (measurement).** The relocation-not-addition point —
+  measure end-to-end *net* funnel conversion, because gross step drop-off overstates
+  the real cost of a step that was moved rather than added — was AI's counterpoint to
+  his initial reactions. Benjie accepted it ("a good point to remember") and it became
+  a core measurement principle in the response and success criteria.
+- **The break-even model structure (measurement).** Research confirmed no published
+  break-even model for this trade-off exists; the AI constructed one (conversion loss
+  × acquisition value vs. risk-pricing gain × approved volume) as a working model.
+  Benjie accepted the structure and uses its output as the stop threshold ("the number
+  we determined in the break-even model"); the threshold values stay owned by
+  data/commercial in his framing.
+- **The staged measurement timeline (measurement).** Funnel metrics at 2–6 weeks
+  (spanning at least one payday cycle), FPD30 and early-delinquency guardrails at
+  30–90 days, the defensible repayment read at ~12 months on vintage curves, repeat/LTV
+  at 12–24 — from AI's cohort-measurement research, including the pre-registered
+  stopping rules and interim-peek discipline. Benjie accepted it; when AI explained
+  vintage curves, he corrected his own "30–90 days" shorthand in the rewrite to
+  separate early signals from the success call.
+- **Version pinning, the drain period, and restart mechanics (execution).** After
+  Benjie rejected the AI's fluid re-routing design (correctly — dependencies, consent,
+  cohort purity), the AI produced the revised model: pin the config version at entry,
+  derive position within the pinned version, sunset old versions with a drain period,
+  restart stragglers with auto-fill of anything still valid. Benjie accepted the model
+  and added the restart-notification copy himself.
+- **Failure-handling architecture (execution).** Mapping Flinks error codes to
+  router-level outcomes instead of dead ends, and the config kill-switch back to the
+  current funnel, came from the AI's architecture proposal; Benjie set the guardrail
+  thresholds and the "already converted user" rationale around them.
+
 ## Where AI was wrong (and how it was handled)
 
 - Linked to a non-existent Flinks demo — Benjie found the correct one himself.

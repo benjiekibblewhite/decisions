@@ -13,6 +13,8 @@ I prepared in a running conversation with an AI coding assistant (Kimi Code, in 
 
 Every position, ruling, and correction. Concretely: the recommendation itself and its conditions. The trust framing and the design of the pre-connection screen. The fraud insight that ruled out manual statement upload - that comes from my experience building ID verification, where uploaded images were far more fraud-prone than live captures. The decision to stay on Flinks' hosted widget. The continue/adjust/stop rules. The leadership stance. And the corrections to AI proposals - I rejected its fluid re-routing design in favour of version pinning, pushed resume down the priority list while keeping the state schema early, and renamed its "shadow mode" suggestion to what it actually is: a backtest.
 
+Some substantive ideas originated with the AI and I adopted them after review, mostly around measurement: the backtest itself as the way to validate the data lift before any customer feels friction, the net-conversion framing (relocated, not added), the structure of the break-even model, and the staged measurement timeline (guardrails at 30-90 days, the defensible repayment read at about 12 months on vintage curves). I pressure-tested each one before taking it on - that's what review is for - but credit where it's due.
+
 AI was wrong a few times in ways that mattered - it linked to a demo that doesn't exist, cited a persona that doesn't exist, and proposed a design I had to push back on. I caught each one because I checked. That's the job.
 
 ## How I'd use AI building this for real
